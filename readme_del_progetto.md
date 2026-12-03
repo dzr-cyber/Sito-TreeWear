@@ -40,4 +40,4 @@ Lo sviluppo del progetto è stato organizzato in quattro fasi principali:
 ---
 
 ## 👤 Autore
-* **[Mattia Maldotti]** — Classe 5ª INB
+* **[Mattia Maldotti]** **[Emiliano Bolognani]** **[Samuele Santini]** — Classe 5ª INB
