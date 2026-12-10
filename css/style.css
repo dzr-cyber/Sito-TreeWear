@@ -1,0 +1,16 @@
+/* css/style.css — Persona 2 (Mattia): design system e layout */
+:root{--bg:#dde5cf;--paper:#f6f8ee;--ink:#12351f;--sprout:#9bd14a;--poppy:#ff5a36;--sh:4px 4px 0 var(--ink)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--poppy);outline-offset:2px}
+input,select{font:inherit;color:inherit;padding:.6rem .9rem;border:2px solid var(--ink);border-radius:99px;background:var(--paper)}
+
+/* Header (Flexbox) */
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;padding:.8rem clamp(1rem,4vw,3rem);background:var(--bg);border-bottom:2px solid var(--ink)}
+.logo{font-weight:800;font-size:1.7rem;letter-spacing:-.05em;text-decoration:none}
+.site-header nav{display:flex;gap:1.5rem;margin-left:auto}
+.site-header nav a{font-weight:600;text-decoration:none}
+.site-header nav a:hover{text-decoration:underline wavy var(--poppy)}
