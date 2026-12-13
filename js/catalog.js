@@ -122,3 +122,36 @@ function resetAllFilters() {
 
   setCategoryFilter("Tutte");
 }
+
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // Contatori animati nella Hero
+  document.querySelectorAll("[data-counter]").forEach(counterEl => {
+    const target = Number(counterEl.dataset.counter);
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 40));
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        counterEl.textContent = target.toLocaleString("it-IT");
+        clearInterval(timer);
+      } else {
+        counterEl.textContent = current.toLocaleString("it-IT");
+      }
+    }, 28);
+  });
+
+  // Ombra header allo scroll
+  window.addEventListener("scroll", () => {
+    document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 18);
+  });
+}
