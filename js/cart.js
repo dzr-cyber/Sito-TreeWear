@@ -36,3 +36,28 @@ function showToast(message) {
     setTimeout(() => toast.remove(), 250);
   }, 3000);
 }
+
+function addToCart(productId, size = "M", quantity = 1, bundle = null) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+
+  const existingIndex = cartItems.findIndex(item => item.productId === productId && item.size === size && (item.bundle || null) === bundle);
+  if (existingIndex !== -1) {
+    cartItems[existingIndex].quantity += quantity;
+  } else {
+    cartItems.push(bundle ? { productId, size, quantity, bundle } : { productId, size, quantity });
+  }
+
+  saveCartState();
+  renderCart();
+
+  // Bump badge animation
+  const badge = document.getElementById("cartBadge");
+  if (badge) {
+    badge.classList.remove("bump");
+    void badge.offsetWidth;
+    badge.classList.add("bump");
+  }
+
+  showToast(`✓ Aggiunto: ${product.name} (Taglia ${size})`);
+}
