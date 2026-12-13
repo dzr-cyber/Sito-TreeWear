@@ -96,3 +96,14 @@ function renderCatalog() {
     `;
   }).join("");
 }
+
+function setCategoryFilter(category) {
+  filterState.category = category;
+  document.querySelectorAll(".cat-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.category === category);
+  });
+  document.querySelectorAll(".nav-link").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.navCat === category);
+  });
+  renderCatalog();
+}
