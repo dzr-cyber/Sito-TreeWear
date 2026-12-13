@@ -48,3 +48,24 @@ function renderCheckoutSummary() {
 
   updateCheckoutPaymentVisibility();
 }
+
+function openCheckoutModal() {
+  if (cartItems.length === 0) {
+    showToast("Aggiungi almeno un capo al carrello prima del checkout!");
+    return;
+  }
+
+  closeCartDrawer();
+
+  const user = getCurrentUser();
+  if (user && !document.getElementById("chkFullName").value) {
+    document.getElementById("chkFullName").value = user.username;
+  }
+
+  document.getElementById("checkoutFormView").classList.remove("hidden");
+  document.getElementById("orderConfirmationView").classList.add("hidden");
+  document.getElementById("checkoutError").textContent = "";
+
+  renderCheckoutSummary();
+  document.getElementById("checkoutModalBackdrop").classList.remove("hidden");
+}
