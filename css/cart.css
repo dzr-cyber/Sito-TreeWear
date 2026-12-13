@@ -124,3 +124,23 @@
   font-size: 0.78rem;
   color: var(--text-muted);
 }
+
+.cart-remove-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.cart-remove-btn:hover {
+  color: var(--terracotta);
+}
+
+.cart-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
