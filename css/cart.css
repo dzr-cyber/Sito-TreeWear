@@ -172,3 +172,61 @@
   font-weight: 800;
   color: var(--forest-900);
 }
+
+/* Cart Footer */
+.cart-footer {
+  padding: 18px 24px 22px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-page);
+}
+
+.promo-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  margin-bottom: 10px;
+}
+
+.btn-chip {
+  background: var(--terracotta);
+  color: #fff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.promo-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.promo-input-row input {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  font-size: 0.86rem;
+  text-transform: uppercase;
+}
+
+.promo-feedback {
+  font-size: 0.78rem;
+  font-weight: 600;
+  min-height: 18px;
+  margin-bottom: 8px;
+}
+
+.promo-feedback.success { color: var(--forest-700); }
+.promo-feedback.error { color: var(--terracotta); }
