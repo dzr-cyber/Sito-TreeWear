@@ -68,3 +68,20 @@
   border-radius: 99px;
   transition: width 0.35s ease;
 }
+
+/* Cart Items */
+.cart-items-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cart-empty-state {
+  text-align: center;
+  margin: auto 0;
+  padding: 32px 12px;
+  color: var(--text-muted);
+}
