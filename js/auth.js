@@ -3,3 +3,18 @@
    ========================================================= */
 const AUTH_USERS_KEY = "treewear_users_v1";
 const AUTH_SESSION_KEY = "treewear_session_v1";
+
+// Pre-popola un account demo se non presente
+function initAuthStorage() {
+  let users = JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "null");
+  if (!users) {
+    users = [
+      {
+        username: "cliente_eco",
+        password: "TreeWear26",
+        orders: []
+      }
+    ];
+    localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
+  }
+}
