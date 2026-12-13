@@ -103,3 +103,26 @@ function updateAuthUI() {
     renderCart();
   }
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  initAuthStorage();
+  updateAuthUI();
+
+  const authBackdrop = document.getElementById("authModalBackdrop");
+  const openAuthBtn = document.getElementById("openAuthBtn");
+  const closeAuthBtn = document.getElementById("closeAuthModalBtn");
+  const loginForm = document.getElementById("loginForm");
+  const registerForm = document.getElementById("registerForm");
+
+  openAuthBtn.addEventListener("click", () => {
+    updateAuthUI();
+    authBackdrop.classList.remove("hidden");
+  });
+
+  closeAuthBtn.addEventListener("click", () => {
+    authBackdrop.classList.add("hidden");
+  });
+
+  authBackdrop.addEventListener("click", (e) => {
+    if (e.target === authBackdrop) authBackdrop.classList.add("hidden");
+  });
