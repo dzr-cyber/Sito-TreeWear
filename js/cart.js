@@ -84,3 +84,59 @@ function clearCart() {
   saveCartState();
   renderCart();
 }
+
+function applyPromoCode(rawCode) {
+  const code = (rawCode || "").trim().toUpperCase();
+  const feedbackEl = document.getElementById("promoFeedback");
+
+  if (!code) {
+    activePromoCode = "";
+    saveCartState();
+    renderCart();
+    return { valid: false, message: "" };
+  }
+
+  if (isVipCode(code)) {
+    activePromoCode = code;
+    saveCartState();
+    renderCart();
+    const msg = `🎉 Codice VIP "${code}" attivo: SCONTO 100% applicato!`;
+    if (feedbackEl) {
+      feedbackEl.className = "promo-feedback success";
+      feedbackEl.textContent = msg;
+    }
+    showToast(msg);
+    return { valid: true, message: msg };
+  }
+
+  if (code === "BENVENUTO10") {
+    if (!isFirstPurchaseEligible()) {
+      activePromoCode = "";
+      saveCartState();
+      renderCart();
+      const errMsg = "⚠️ Il codice BENVENUTO10 è valido solo sul primo acquisto.";
+      if (feedbackEl) {
+        feedbackEl.className = "promo-feedback error";
+        feedbackEl.textContent = errMsg;
+      }
+      return { valid: false, message: errMsg };
+    }
+    activePromoCode = "BENVENUTO10";
+    saveCartState();
+    renderCart();
+    const msg = `🎁 Codice "BENVENUTO10" attivo: 10% di sconto primo acquisto!`;
+    if (feedbackEl) {
+      feedbackEl.className = "promo-feedback success";
+      feedbackEl.textContent = msg;
+    }
+    showToast(msg);
+    return { valid: true, message: msg };
+  }
+
+  const invalidMsg = "❌ Codice sconto non valido. Prova BENVENUTO10.";
+  if (feedbackEl) {
+    feedbackEl.className = "promo-feedback error";
+    feedbackEl.textContent = invalidMsg;
+  }
+  return { valid: false, message: invalidMsg };
+}
