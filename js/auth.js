@@ -18,3 +18,9 @@ function initAuthStorage() {
     localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
   }
 }
+
+function getAllUsers() {
+  initAuthStorage();
+  return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "[]");
+}
+
