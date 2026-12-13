@@ -144,3 +144,26 @@
   justify-content: space-between;
   margin-top: 8px;
 }
+
+.cart-qty-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-light);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.cart-qty-pill button {
+  width: 28px;
+  height: 26px;
+  border: none;
+  background: var(--bg-page);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-qty-pill span {
+  padding: 0 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
