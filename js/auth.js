@@ -139,3 +139,9 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("registerError").textContent = "";
     });
   });
+
+  // Fill Demo Account
+  document.getElementById("fillDemoLoginBtn").addEventListener("click", () => {
+    document.getElementById("loginUsername").value = "cliente_eco";
+    document.getElementById("loginPassword").value = "TreeWear26";
+  });
