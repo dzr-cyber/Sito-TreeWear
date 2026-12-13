@@ -107,3 +107,18 @@ function setCategoryFilter(category) {
   });
   renderCatalog();
 }
+
+function resetAllFilters() {
+  filterState.category = "Tutte";
+  filterState.gender = "Tutti";
+  filterState.size = "Tutte";
+  filterState.search = "";
+  filterState.sort = "featured";
+
+  document.getElementById("searchInput").value = "";
+  document.getElementById("genderFilter").value = "Tutti";
+  document.getElementById("sizeFilter").value = "Tutte";
+  document.getElementById("sortSelect").value = "featured";
+
+  setCategoryFilter("Tutte");
+}
