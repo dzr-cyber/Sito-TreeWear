@@ -38,3 +38,30 @@ function bundleCart() {
 }
 const baseCart = renderCart;
 renderCart = () => { baseCart(); fbt(); bundleCart(); };
+
+// ---------- filtri extra: budget (2 maniglie), disponibilità, preferiti ----------
+const baseFilter = getFilteredProducts;
+getFilteredProducts = () => baseFilter().filter(p => p.price >= X.min && p.price <= X.max
+  && (!X.stock || p.sizes.some(s => !p.outOfStockSizes.includes(s))) && (!X.fav || wl().includes(p.id)));
+const baseRender = renderCatalog;
+renderCatalog = () => { baseRender(); document.querySelectorAll(".card-media").forEach(m => {
+  const id = +/\((\d+)\)/.exec(m.getAttribute("onclick"))[1], b = document.createElement("button");
+  b.className = "heart" + (wl().includes(id) ? " on" : ""); b.textContent = "♥"; b.setAttribute("aria-label", "Aggiungi ai preferiti");
+  b.onclick = e => { e.stopPropagation(); toggleFav(id); }; m.appendChild(b); }); };
+let pending = false, rt;
+const sched = () => { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; const g = $("#productsGrid"); g.classList.add("instant"); renderCatalog(); clearTimeout(rt); rt = setTimeout(() => g.classList.remove("instant"), 250); }); };
+const rangeUI = () => { const a = $("#priceMin"), b = $("#priceMax"); X.min = +a.value; X.max = +b.value;
+  $("#rFill").style.left = (X.min - 20) / 1.3 + "%"; $("#rFill").style.width = (X.max - X.min) / 1.3 + "%"; a.style.zIndex = X.min > 85 ? 4 : 2;
+  $("#pv").textContent = X.min === 20 && X.max === 150 ? "Tutti i prezzi" : `${X.min} € – ${X.max} €`;
+  document.querySelectorAll("#priceChips button").forEach(c => { const [x, y] = c.dataset.r.split("-").map(Number); c.classList.toggle("on", x === X.min && y === X.max); }); };
+const setRange = (lo, hi) => { $("#priceMin").value = lo; $("#priceMax").value = hi; rangeUI(); sched(); };
+const baseReset = resetAllFilters;
+resetAllFilters = () => { X.stock = X.fav = false; $("#priceMin").value = 20; $("#priceMax").value = 150; rangeUI(); $("#stockOnly").checked = false; $("#favChip").classList.remove("on"); baseReset(); };
+
+function toggleFav(id) {
+  if (!uname()) { showToast("Accedi per salvare i preferiti ♥"); $("#openAuthBtn").click(); return; }
+  const all = LS(WK, {}), l = wl(), i = l.indexOf(id);
+  i < 0 ? l.push(id) : l.splice(i, 1); all[uname()] = l; localStorage.setItem(WK, JSON.stringify(all));
+  showToast(i < 0 ? "Aggiunto ai preferiti ♥" : "Rimosso dai preferiti"); renderCatalog(); favUI();
+}
+function favUI() { const c = $("#favChip"); if (c) c.textContent = `♥ I miei preferiti (${uname() ? wl().length : 0})`; const m = $("#pdpFav"); if (m && m.dataset.id) m.textContent = wl().includes(+m.dataset.id) ? "♥ Nei preferiti" : "♡ Aggiungi ai preferiti"; }
