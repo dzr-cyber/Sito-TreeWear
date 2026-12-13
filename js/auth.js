@@ -166,3 +166,40 @@ document.addEventListener("DOMContentLoaded", () => {
     authBackdrop.classList.add("hidden");
     showToast(`Benvenuto, ${found.username}! 🌱`);
   });
+
+  // Register Submit
+  registerForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const username = document.getElementById("regUsername").value.trim();
+    const password = document.getElementById("regPassword").value;
+    const confirm = document.getElementById("regPasswordConfirm").value;
+    const errEl = document.getElementById("registerError");
+
+    if (username.length < 3) {
+      errEl.textContent = "Il nome utente deve avere almeno 3 caratteri.";
+      return;
+    }
+    if (password.length < 4) {
+      errEl.textContent = "La password deve avere almeno 4 caratteri.";
+      return;
+    }
+    if (password !== confirm) {
+      errEl.textContent = "Le password non coincidono.";
+      return;
+    }
+
+    const users = getAllUsers();
+    if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+      errEl.textContent = "Questo nome utente è già registrato.";
+      return;
+    }
+
+    users.push({ username, password, orders: [] });
+    saveAllUsers(users);
+    localStorage.setItem(AUTH_SESSION_KEY, username);
+    registerForm.reset();
+    errEl.textContent = "";
+    updateAuthUI();
+    authBackdrop.classList.add("hidden");
+    showToast(`Account creato! Usa BENVENUTO10 per il 10% sul primo ordine 🎁`);
+  });
