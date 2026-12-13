@@ -17,3 +17,34 @@ function updateCheckoutPaymentVisibility() {
     inp.required = !isCardBypassed;
   });
 }
+
+function renderCheckoutSummary() {
+  const totals = calculateCartTotals();
+  const itemsMini = document.getElementById("checkoutItemsMini");
+  const totalsBox = document.getElementById("checkoutTotalsSummary");
+  const chkPromoInput = document.getElementById("chkPromoInput");
+
+  if (chkPromoInput) chkPromoInput.value = totals.promoCode || "";
+
+  itemsMini.innerHTML = cartItems.map(item => {
+    const product = PRODUCTS.find(p => p.id === item.productId);
+    if (!product) return "";
+    return `
+      <div class="chk-mini-row">
+        <span>${item.quantity}x ${product.name} (${item.size})</span>
+        <strong>${formatEuro(product.price * item.quantity)}</strong>
+      </div>
+    `;
+  }).join("");
+
+  totalsBox.innerHTML = `
+    <div class="summary-row"><span>Subtotale</span><span>${formatEuro(totals.subtotal)}</span></div>
+    ${totals.bundleDiscount > 0 ? `<div class="summary-row discount-row"><span>Sconto Look completo (-15%)</span><span>-${formatEuro(totals.bundleDiscount)}</span></div>` : ""}
+    ${totals.discountAmount > 0 ? `<div class="summary-row discount-row"><span>Sconto (${totals.promoCode})</span><span>-${formatEuro(totals.discountAmount)}</span></div>` : ""}
+    <div class="summary-row"><span>Spedizione</span><span>${totals.shipping === 0 ? "Gratuita" : formatEuro(totals.shipping)}</span></div>
+    <div class="summary-row eco-row"><span>🌱 Riforestazione</span><span>+${totals.treesPlanted} alberi</span></div>
+    <div class="summary-row total-row"><span>Totale da pagare</span><span>${formatEuro(totals.total)}</span></div>
+  `;
+
+  updateCheckoutPaymentVisibility();
+}
