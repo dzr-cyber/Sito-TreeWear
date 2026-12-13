@@ -41,3 +41,15 @@ function isFirstPurchaseEligible() {
   return !user.orders || user.orders.length === 0;
 }
 
+function recordUserOrder(orderSummary) {
+  const user = getCurrentUser();
+  if (!user) return;
+  const users = getAllUsers();
+  const idx = users.findIndex(u => u.username.toLowerCase() === user.username.toLowerCase());
+  if (idx !== -1) {
+    if (!users[idx].orders) users[idx].orders = [];
+    users[idx].orders.unshift(orderSummary);
+    saveAllUsers(users);
+  }
+  updateAuthUI();
+}
