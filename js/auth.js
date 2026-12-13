@@ -24,3 +24,6 @@ function getAllUsers() {
   return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "[]");
 }
 
+function saveAllUsers(users) {
+  localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
+}
