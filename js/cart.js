@@ -318,3 +318,34 @@ function closeCartDrawer() {
   document.getElementById("cartBackdrop").classList.add("hidden");
   document.getElementById("cartDrawer").classList.remove("open");
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderCart();
+
+  document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
+  document.getElementById("closeCartBtn").addEventListener("click", closeCartDrawer);
+  document.getElementById("cartBackdrop").addEventListener("click", closeCartDrawer);
+
+  document.getElementById("applyPromoBtn").addEventListener("click", () => {
+    const val = document.getElementById("promoCodeInput").value;
+    applyPromoCode(val);
+  });
+
+  document.getElementById("applySuggestedPromoBtn").addEventListener("click", () => {
+    document.getElementById("promoCodeInput").value = "BENVENUTO10";
+    applyPromoCode("BENVENUTO10");
+  });
+
+  // Banner & Hero promo buttons
+  const copyBtns = [document.getElementById("copyWelcomeCodeBtn"), document.getElementById("heroPromoBtn")];
+  copyBtns.forEach(btn => {
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText("BENVENUTO10").catch(() => {});
+      }
+      applyPromoCode("BENVENUTO10");
+      openCartDrawer();
+    });
+  });
+});
