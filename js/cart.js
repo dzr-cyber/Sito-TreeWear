@@ -204,3 +204,106 @@ function calculateCartTotals() {
     promoCode: activePromoCode
   };
 }
+
+function renderCart() {
+  const totals = calculateCartTotals();
+
+  // Aggiorna badge header
+  const badge = document.getElementById("cartBadge");
+  if (badge) badge.textContent = totals.totalCount;
+
+  const countLabel = document.getElementById("cartItemsCountLabel");
+  if (countLabel) {
+    countLabel.textContent = totals.totalCount === 1 ? "1 articolo" : `${totals.totalCount} articoli`;
+  }
+
+  // Barra spedizione gratuita
+  const meterText = document.getElementById("shippingMeterText");
+  const meterFill = document.getElementById("shippingMeterFill");
+  if (meterText && meterFill) {
+    if ((totals.subtotal - totals.bundleDiscount) >= FREE_SHIPPING_THRESHOLD || totals.discountRate === 1.0) {
+      meterText.innerHTML = `🚚 Hai sbloccato la <strong>spedizione gratuita</strong>!`;
+      meterFill.style.width = "100%";
+    } else {
+      const missing = Math.max(0, FREE_SHIPPING_THRESHOLD - (totals.subtotal - totals.bundleDiscount));
+      const pct = Math.min(100, ((totals.subtotal - totals.bundleDiscount) / FREE_SHIPPING_THRESHOLD) * 100);
+      meterText.innerHTML = `Aggiungi <strong>${formatEuro(missing)}</strong> per la spedizione gratuita!`;
+      meterFill.style.width = `${pct}%`;
+    }
+  }
+
+  // Lista articoli
+  const listEl = document.getElementById("cartItemsList");
+  const footerEl = document.getElementById("cartFooter");
+
+  if (!listEl) return;
+
+  if (cartItems.length === 0) {
+    listEl.innerHTML = `
+      <div class="cart-empty-state">
+        <div style="font-size:2.4rem;margin-bottom:8px;">🛍️</div>
+        <h4>Il tuo carrello è vuoto</h4>
+        <p style="font-size:0.86rem;margin-top:4px;">Esplora la collezione TreeWear e scegli capi sostenibili certificati.</p>
+      </div>
+    `;
+    if (footerEl) footerEl.classList.add("hidden");
+    return;
+  }
+
+  if (footerEl) footerEl.classList.remove("hidden");
+
+  listEl.innerHTML = cartItems.map((item, idx) => {
+    const product = PRODUCTS.find(p => p.id === item.productId);
+    if (!product) return "";
+    return `
+      <div class="cart-item">
+        <img src="${product.images[0]}" alt="${product.name}" class="cart-item-img" />
+        <div class="cart-item-details">
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-title">${product.name}</div>
+              <div class="cart-item-size">Taglia: <strong>${item.size}</strong> &bull; ${product.category}</div>
+            </div>
+            <button type="button" class="cart-remove-btn" onclick="removeFromCart(${idx})" aria-label="Rimuovi">&times;</button>
+          </div>
+          <div class="cart-item-bottom">
+            <div class="cart-qty-pill">
+              <button type="button" onclick="updateCartQuantity(${idx}, -1)">&minus;</button>
+              <span>${item.quantity}</span>
+              <button type="button" onclick="updateCartQuantity(${idx}, 1)">+</button>
+            </div>
+            <span class="cart-item-price">${formatEuro(product.price * item.quantity)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Suggerimento BENVENUTO10 al primo acquisto
+  const suggestionBox = document.getElementById("cartPromoSuggestion");
+  if (suggestionBox) {
+    const showSuggestion = isFirstPurchaseEligible() && activePromoCode !== "BENVENUTO10" && totals.discountRate < 1.0;
+    suggestionBox.classList.toggle("hidden", !showSuggestion);
+  }
+
+  const promoInput = document.getElementById("promoCodeInput");
+  if (promoInput && activePromoCode) {
+    promoInput.value = activePromoCode;
+  }
+
+  // Totali
+  document.getElementById("cartSubtotal").textContent = formatEuro(totals.subtotal);
+  document.getElementById("cartShipping").textContent = totals.shipping === 0 ? "Gratuita" : formatEuro(totals.shipping);
+  document.getElementById("cartTreesReward").textContent = `+${totals.treesPlanted} ${totals.treesPlanted === 1 ? "albero piantato" : "alberi piantati"}`;
+  document.getElementById("cartTotal").textContent = formatEuro(totals.total);
+
+  const discountRow = document.getElementById("cartDiscountRow");
+  if (totals.discountAmount > 0) {
+    discountRow.classList.remove("hidden");
+    const pctLabel = Math.round(totals.discountRate * 100);
+    document.getElementById("cartDiscountLabel").textContent = `Sconto (${totals.promoCode} -${pctLabel}%)`;
+    document.getElementById("cartDiscountAmount").textContent = `-${formatEuro(totals.discountAmount)}`;
+  } else {
+    discountRow.classList.add("hidden");
+  }
+}
