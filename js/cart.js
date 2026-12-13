@@ -140,3 +140,14 @@ function applyPromoCode(rawCode) {
   }
   return { valid: false, message: invalidMsg };
 }
+
+function calcBundleDiscount() {
+  const g = {};
+  cartItems.forEach(it => {
+    const p = PRODUCTS.find(x => x.id === it.productId);
+    if (!it.bundle || !p) return;
+    const b = (g[it.bundle] = g[it.bundle] || { ids: new Set(), sum: 0 });
+    b.ids.add(it.productId); b.sum += p.price * it.quantity;
+  });
+  return Object.values(g).reduce((a, b) => a + (b.ids.size >= 2 ? b.sum * BUNDLE_RATE : 0), 0);
+}
