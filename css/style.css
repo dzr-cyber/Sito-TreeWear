@@ -1069,3 +1069,19 @@ button, input, select {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Responsive Breakpoints */
+@media (max-width: 980px) {
+  .main-nav { display: none; }
+  .hero-grid, .manifesto-card { grid-template-columns: 1fr; }
+  .filters-bar { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .eco-pill { display: none; }
+  .filters-bar { grid-template-columns: 1fr; }
+  .hero-showcase { grid-template-columns: 1fr; }
+  .showcase-mini-stack { flex-direction: row; }
+  .mini-card { height: 150px; }
+}
