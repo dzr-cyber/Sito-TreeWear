@@ -40,3 +40,8 @@
   font-size: 1.3rem;
   color: var(--forest-900);
 }
+
+.cart-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
