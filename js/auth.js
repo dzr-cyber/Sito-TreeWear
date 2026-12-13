@@ -34,3 +34,10 @@ function getCurrentUser() {
   const users = getAllUsers();
   return users.find(u => u.username.toLowerCase() === username.toLowerCase()) || null;
 }
+
+function isFirstPurchaseEligible() {
+  const user = getCurrentUser();
+  if (!user) return true; // Utente ospite o nuovo: primo acquisto idoneo
+  return !user.orders || user.orders.length === 0;
+}
+
