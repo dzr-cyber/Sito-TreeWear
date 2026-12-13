@@ -965,3 +965,67 @@ button, input, select {
   font-size: 0.88rem;
   color: var(--text-muted);
 }
+
+/* Footer */
+.site-footer {
+  background: var(--forest-900);
+  color: #dce5df;
+  padding: 56px 0 28px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-brand .brand-name {
+  color: #fff;
+}
+
+.footer-desc {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #a8b9af;
+  max-width: 360px;
+}
+
+.site-footer h4 {
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  list-style: none;
+  display: grid;
+  gap: 9px;
+  font-size: 0.88rem;
+}
+
+.footer-links a {
+  color: #b7c7be;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+.footer-links code {
+  background: rgba(255,255,255,0.12);
+  color: #95d5b2;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #8fa398;
+  flex-wrap: wrap;
+  gap: 10px;
+}
