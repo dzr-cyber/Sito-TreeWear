@@ -70,3 +70,15 @@ function openProductModal(productId) {
   document.getElementById("productModalBackdrop").classList.remove("hidden");
   history.replaceState(null, "", `#prodotto-${product.id}`);
 }
+
+function goToGallerySlide(index) {
+  if (!currentModalProduct) return;
+  const total = currentModalProduct.images.length;
+  currentSlideIndex = (index + total) % total;
+  const trackEl = document.getElementById("pdpScrollTrack");
+  trackEl.scrollTo({
+    left: trackEl.clientWidth * currentSlideIndex,
+    behavior: "smooth"
+  });
+  syncGalleryIndicators(currentSlideIndex);
+}
