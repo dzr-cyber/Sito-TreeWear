@@ -145,3 +145,24 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("loginUsername").value = "cliente_eco";
     document.getElementById("loginPassword").value = "TreeWear26";
   });
+
+  // Login Submit
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const users = getAllUsers();
+    const found = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+
+    if (!found) {
+      document.getElementById("loginError").textContent = "Nome utente o password non validi.";
+      return;
+    }
+
+    localStorage.setItem(AUTH_SESSION_KEY, found.username);
+    loginForm.reset();
+    document.getElementById("loginError").textContent = "";
+    updateAuthUI();
+    authBackdrop.classList.add("hidden");
+    showToast(`Benvenuto, ${found.username}! 🌱`);
+  });
