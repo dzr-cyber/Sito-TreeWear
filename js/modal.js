@@ -91,3 +91,28 @@ function syncGalleryIndicators(activeIdx) {
     dot.classList.toggle("active", i === activeIdx);
   });
 }
+
+function renderModalSizes(product) {
+  const grid = document.getElementById("pdpSizeGrid");
+  document.getElementById("selectedSizeLabel").textContent = currentSelectedSize;
+
+  grid.innerHTML = product.sizes.map(size => {
+    const isOut = product.outOfStockSizes.includes(size);
+    const isSelected = size === currentSelectedSize;
+    return `
+      <button type="button"
+        class="size-btn ${isSelected ? "selected" : ""}"
+        ${isOut ? "disabled title='Taglia esaurita'" : ""}
+        data-size="${size}">
+        ${size}
+      </button>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".size-btn:not(:disabled)").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentSelectedSize = btn.dataset.size;
+      renderModalSizes(product);
+    });
+  });
+}
