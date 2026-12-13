@@ -65,3 +65,14 @@ function toggleFav(id) {
   showToast(i < 0 ? "Aggiunto ai preferiti ♥" : "Rimosso dai preferiti"); renderCatalog(); favUI();
 }
 function favUI() { const c = $("#favChip"); if (c) c.textContent = `♥ I miei preferiti (${uname() ? wl().length : 0})`; const m = $("#pdpFav"); if (m && m.dataset.id) m.textContent = wl().includes(+m.dataset.id) ? "♥ Nei preferiti" : "♡ Aggiungi ai preferiti"; }
+
+// ---------- galleria: scorrimento fluido (easing a 60fps, niente scatti con lo scroll-snap) ----------
+let gAnim = 0;
+goToGallerySlide = index => {
+  if (!currentModalProduct) return; const tr = $("#pdpScrollTrack"), n = currentModalProduct.images.length;
+  currentSlideIndex = (index + n) % n; syncGalleryIndicators(currentSlideIndex);
+  const from = tr.scrollLeft, to = tr.clientWidth * currentSlideIndex, d = Math.min(650, 280 + Math.abs(to - from) / 4), t0 = performance.now(), id = ++gAnim;
+  tr.style.scrollSnapType = "none";
+  const step = now => { if (id !== gAnim) return; const k = Math.min(1, (now - t0) / d); tr.scrollLeft = from + (to - from) * (1 - Math.pow(1 - k, 4)); k < 1 ? requestAnimationFrame(step) : (tr.style.scrollSnapType = ""); };
+  requestAnimationFrame(step);
+};
