@@ -203,3 +203,11 @@ document.addEventListener("DOMContentLoaded", () => {
     authBackdrop.classList.add("hidden");
     showToast(`Account creato! Usa BENVENUTO10 per il 10% sul primo ordine 🎁`);
   });
+
+  // Logout
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem(AUTH_SESSION_KEY);
+    updateAuthUI();
+    showToast("Disconnessione effettuata.");
+  });
+});
