@@ -525,3 +525,37 @@ button, input, select {
   border-radius: 10px;
   text-align: center;
 }
+
+/* Promo Strip */
+.promo-strip {
+  margin-bottom: 44px;
+}
+
+.promo-strip-inner {
+  background: linear-gradient(125deg, var(--forest-900), var(--forest-700));
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 18px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-md);
+}
+
+.promo-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.promo-pill {
+  background: var(--terracotta);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  letter-spacing: 0.06em;
+}
