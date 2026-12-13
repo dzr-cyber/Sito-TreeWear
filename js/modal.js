@@ -116,3 +116,8 @@ function renderModalSizes(product) {
     });
   });
 }
+
+function closeProductModal() {
+  document.getElementById("productModalBackdrop").classList.add("hidden");
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
