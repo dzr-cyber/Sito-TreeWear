@@ -32,3 +32,56 @@ body,.product-card,.site-header{transition:background-color .4s,color .4s}
 #fbt{padding:12px 16px;border-top:1px solid var(--border-light)}#fbt h5{margin:0 0 8px;font-size:.95rem}.fbt-row{display:flex;gap:10px}
 .fbt-card{flex:1;display:flex;flex-direction:column;gap:4px;font-size:.8rem;padding:8px;border:1px solid var(--border-light);border-radius:12px;background:var(--bg-surface)}
 .fbt-card img{width:100%;height:92px;object-fit:cover;object-position:top;border-radius:8px}
+
+/* ---- dark mode: testi leggibili (generato) ---- */
+[data-theme=dark] .gallery-nav,
+[data-theme=dark] .badge-gender,
+[data-theme=dark] .showcase-floating-tag,
+[data-theme=dark] .card-quick-view,
+[data-theme=dark] .pdp-dot{background:rgba(22,36,28,.92)!important;color:var(--text-main)}
+[data-theme=dark] .brand-logo{color:var(--text-main)}
+[data-theme=dark] .brand-name{color:var(--text-main)}
+[data-theme=dark] .brand-tag{color:#95d5b2}
+[data-theme=dark] .nav-link:hover,
+[data-theme=dark] .nav-link.active{color:#95d5b2}
+[data-theme=dark] .eco-pill{color:#95d5b2}
+[data-theme=dark] .btn-secondary{color:var(--text-main)}
+[data-theme=dark] .btn-outline-light:hover{color:var(--text-main)}
+[data-theme=dark] .hero-kicker{color:#95d5b2}
+[data-theme=dark] .hero-content h1{color:var(--text-main)}
+[data-theme=dark] .hero-cta-row code{color:#95d5b2}
+[data-theme=dark] .metric-item strong,
+[data-theme=dark] .metric-item span{color:var(--text-main)}
+[data-theme=dark] .tag-badge{color:#95d5b2}
+[data-theme=dark] .section-eyebrow{color:#95d5b2}
+[data-theme=dark] .section-header h2{color:var(--text-main)}
+[data-theme=dark] .cat-pill:hover{color:var(--text-main)}
+[data-theme=dark] .badge-gender{color:var(--text-main)}
+[data-theme=dark] .card-quick-view{color:var(--text-main)}
+[data-theme=dark] .card-meta{color:#95d5b2}
+[data-theme=dark] .card-title{color:var(--text-main)}
+[data-theme=dark] .card-title:hover{color:#95d5b2}
+[data-theme=dark] .card-price{color:var(--text-main)}
+[data-theme=dark] .cart-header h3{color:var(--text-main)}
+[data-theme=dark] .cart-item-title{color:var(--text-main)}
+[data-theme=dark] .cart-item-price{color:var(--text-main)}
+[data-theme=dark] .promo-feedback.success{color:#95d5b2}
+[data-theme=dark] .eco-row{color:#95d5b2}
+[data-theme=dark] .total-row{color:var(--text-main)}
+[data-theme=dark] .gallery-nav{color:var(--text-main)}
+[data-theme=dark] /* PDP Right Info */ .pdp-breadcrumb{color:#95d5b2}
+[data-theme=dark] .pdp-info h2{color:var(--text-main)}
+[data-theme=dark] .stock-pill{color:#95d5b2}
+[data-theme=dark] .pdp-price{color:var(--text-main)}
+[data-theme=dark] .eco-passport-header{color:#95d5b2}
+[data-theme=dark] .eco-passport-stats strong{color:var(--text-main)}
+[data-theme=dark] .link-btn{color:#95d5b2}
+[data-theme=dark] .size-table th{color:var(--text-main)}
+[data-theme=dark] .profile-status-badge{color:#95d5b2}
+[data-theme=dark] .checkout-left h4,
+[data-theme=dark] .checkout-right h4{color:var(--text-main)}
+[data-theme=dark] .card-disabled-notice{color:var(--text-main)}
+.heart{background:#fffd;color:#55655d}[data-theme=dark] .heart{background:#0f1a14d0;color:#b7c8bd}[data-theme=dark] .heart.on{color:#ff8a5c}
+[data-theme=dark] img{filter:none}
+
+[data-theme=dark] .fav-chip{color:#95d5b2}[data-theme=dark] .fav-chip.on{color:#fff}
