@@ -69,3 +69,7 @@ function openCheckoutModal() {
   renderCheckoutSummary();
   document.getElementById("checkoutModalBackdrop").classList.remove("hidden");
 }
+
+function closeCheckoutModal() {
+  document.getElementById("checkoutModalBackdrop").classList.add("hidden");
+}
