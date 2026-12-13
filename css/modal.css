@@ -286,3 +286,60 @@
   font-size: 0.74rem;
   color: var(--text-muted);
 }
+
+/* Size Selector */
+.pdp-selector-group {
+  margin-bottom: 18px;
+}
+
+.selector-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--forest-700);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.size-pills-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.size-btn {
+  min-width: 52px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-light);
+  background: var(--bg-surface);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.size-btn:hover:not(:disabled) {
+  border-color: var(--forest-800);
+}
+
+.size-btn.selected {
+  background: var(--forest-800);
+  color: #fff;
+  border-color: var(--forest-800);
+}
+
+.size-btn:disabled {
+  opacity: 0.38;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
