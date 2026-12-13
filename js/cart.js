@@ -71,3 +71,9 @@ function updateCartQuantity(index, delta) {
   saveCartState();
   renderCart();
 }
+
+function removeFromCart(index) {
+  cartItems.splice(index, 1);
+  saveCartState();
+  renderCart();
+}
