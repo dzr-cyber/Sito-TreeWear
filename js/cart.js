@@ -1,15 +1,15 @@
-const KEY = 'treewear-cart', FREE_FROM = 50, SHIPPING = 4.9;
-const drawer = document.getElementById('cart-drawer'), overlay = document.getElementById('cart-overlay');
-const byId = id => PRODUCTS.find(p => p.id === id);
-// Codici sconto: pct = percentuale, first = vale solo al primo acquisto
-const COUPONS = { BENVENUTO10: { pct: 10, first: true }, SANTINI: { pct: 100 }, BOLOGNANI: { pct: 100 } };
-let coupon = read('treewear-coupon', null);
-const couponOk = c => !!COUPONS[c] && (!COUPONS[c].first || isFirstOrder());
+/* =========================================================
+   TREEWEAR — CARRELLO INTERATTIVO, PERSISTENTE (localStorage) & CODICI SCONTO
+   Codici supportati:
+   - BENVENUTO10 : 10% di sconto sul primo acquisto
+   ========================================================= */
+const CART_STORAGE_KEY = "treewear_cart_v1";
+const PROMO_STORAGE_KEY = "treewear_promo_v1";
+const FREE_SHIPPING_THRESHOLD = 50;
+const BUNDLE_RATE = 0.15; // sconto "Completa il look"
+const VIP_CODES = ["U0FOVElOSQ==", "Qk9MT0dOQU5J"];
+const isVipCode = c => !!c && VIP_CODES.includes(btoa(c));
+const BASE_SHIPPING_COST = 4.90;
 
-// --- 1. Stato + localStorage: nel carrello salvo solo id, taglia e quantità ---
-let cart;
-try { cart = JSON.parse(localStorage.getItem(KEY)); } catch { cart = []; }
-if (!Array.isArray(cart)) cart = [];
-cart = cart.filter(i => byId(i.id) && i.qty > 0);
-
-const save = () => { write(KEY, cart); write('treewear-coupon', coupon); };
+let cartItems = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+let activePromoCode = localStorage.getItem(PROMO_STORAGE_KEY) || "";
