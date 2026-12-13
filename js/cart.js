@@ -13,3 +13,7 @@ const BASE_SHIPPING_COST = 4.90;
 
 let cartItems = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
 let activePromoCode = localStorage.getItem(PROMO_STORAGE_KEY) || "";
+
+function formatEuro(amount) {
+  return "€" + amount.toFixed(2).replace(".", ",");
+}
