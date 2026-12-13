@@ -27,3 +27,10 @@ function getAllUsers() {
 function saveAllUsers(users) {
   localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
 }
+
+function getCurrentUser() {
+  const username = localStorage.getItem(AUTH_SESSION_KEY);
+  if (!username) return null;
+  const users = getAllUsers();
+  return users.find(u => u.username.toLowerCase() === username.toLowerCase()) || null;
+}
