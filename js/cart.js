@@ -77,3 +77,10 @@ function removeFromCart(index) {
   saveCartState();
   renderCart();
 }
+
+function clearCart() {
+  cartItems = [];
+  activePromoCode = "";
+  saveCartState();
+  renderCart();
+}
