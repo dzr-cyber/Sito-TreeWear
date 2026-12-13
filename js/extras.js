@@ -108,3 +108,11 @@ function drawReviews(id) {
   if ($("#rvSend")) $("#rvSend").onclick = () => { const t = $("#rvText").value.trim(); if (!v || t.length < 3) return showToast("Scegli le stelle e scrivi un commento");
     const all = LS(RK, {}); (all[id] = all[id] || []).unshift({ u: me, s: v, t }); localStorage.setItem(RK, JSON.stringify(all)); showToast("Grazie per la recensione ★"); drawReviews(id); };
 }
+
+// ---------- "Trova la tua taglia" ----------
+function sizeFinder() { const m = $("#sizeGuideBackdrop .small-modal"); if (!m) return;
+  m.insertAdjacentHTML("beforeend", `<div class="size-finder"><strong>🔎 Trova la tua taglia</strong><br><input id="sfH" type="number" placeholder="Altezza cm"><input id="sfW" type="number" placeholder="Peso kg"><button type="button" class="tw-btn" id="sfGo">Calcola</button><p id="sfOut"></p></div>`);
+  $("#sfGo").onclick = () => { const h = +$("#sfH").value, w = +$("#sfW").value; if (h < 140 || h > 210 || w < 40 || w > 160) return $("#sfOut").textContent = "Inserisci altezza (140–210 cm) e peso (40–160 kg).";
+    let i = w < 60 ? 0 : w < 72 ? 1 : w < 85 ? 2 : w < 98 ? 3 : 4; if (h > 188) i = Math.min(4, i + 1); if (h < 165) i = Math.max(0, i - 1);
+    const S = ["XS", "S", "M", "L", "XL"]; $("#sfOut").innerHTML = `Ti consigliamo la taglia <b>${S[i]}</b> <small>(indicativo; tra due taglie scegli la più grande)</small>`;
+    m.querySelectorAll("tbody tr").forEach((r, k) => r.style.background = k === i ? "var(--sage-200)" : ""); }; }
