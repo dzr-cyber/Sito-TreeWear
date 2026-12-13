@@ -123,3 +123,11 @@ body,.product-card,.site-header{transition:background-color .4s,color .4s}
 .tw-btn.alt{background:none;color:var(--forest-700);border:1px solid var(--border-light)}
 .bd-tag{display:inline-block;margin-top:4px;font-size:.74rem;color:var(--terracotta);font-weight:600}
 [data-theme=dark] .bd-badge{color:#fff}
+/* ---- tutorial: spotlight e card che scivolano ---- */
+#tw-shield{position:fixed;inset:0;z-index:9997}
+#tw-spot{transform-origin:0 0;will-change:transform,opacity}
+#tw-tip{box-sizing:border-box;overflow:hidden;will-change:transform,height;transition:none}
+#tw-in{transition:opacity .35s .18s}#tw-in.out{transition:opacity .14s;opacity:0}
+#tw-step{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.tw-touring .product-card{animation:none!important}.tw-touring .site-header{backdrop-filter:none!important}
+[data-theme=dark] .bd-foot small,[data-theme=dark] .bd-tag{color:#ff9d76}
