@@ -313,3 +313,8 @@ function openCartDrawer() {
   document.getElementById("cartDrawer").classList.add("open");
   renderCart();
 }
+
+function closeCartDrawer() {
+  document.getElementById("cartBackdrop").classList.add("hidden");
+  document.getElementById("cartDrawer").classList.remove("open");
+}
