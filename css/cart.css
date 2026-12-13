@@ -230,3 +230,34 @@
 
 .promo-feedback.success { color: var(--forest-700); }
 .promo-feedback.error { color: var(--terracotta); }
+
+.cart-summary-rows {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.discount-row {
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.eco-row {
+  color: var(--forest-700);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.total-row {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--forest-900);
+}
