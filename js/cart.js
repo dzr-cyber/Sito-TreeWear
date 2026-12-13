@@ -17,3 +17,8 @@ let activePromoCode = localStorage.getItem(PROMO_STORAGE_KEY) || "";
 function formatEuro(amount) {
   return "€" + amount.toFixed(2).replace(".", ",");
 }
+
+function saveCartState() {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+  localStorage.setItem(PROMO_STORAGE_KEY, activePromoCode);
+}
