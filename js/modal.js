@@ -15,7 +15,7 @@ function openProductModal(productId) {
 
   // Seleziona la prima taglia disponibile
   const firstAvailable = product.sizes.find(s => !product.outOfStockSizes.includes(s)) || product.sizes[0];
-  currentSelectedSize = firstAvailable;
+  currentSelectedSize = (typeof preferredSize === "function" && preferredSize(product)) || firstAvailable;
 
   // Popola testi
   document.getElementById("pdpBreadcrumb").textContent = `TreeWear / ${product.category} / ${product.gender}`;
@@ -101,7 +101,7 @@ function renderModalSizes(product) {
     const isSelected = size === currentSelectedSize;
     return `
       <button type="button"
-        class="size-btn ${isSelected ? "selected" : ""}"
+        class="size-btn ${isSelected ? "selected" : ""} ${size === (typeof getMySize === "function" ? getMySize() : "") ? "mine" : ""}"
         ${isOut ? "disabled title='Taglia esaurita'" : ""}
         data-size="${size}">
         ${size}
