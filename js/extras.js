@@ -76,3 +76,35 @@ goToGallerySlide = index => {
   const step = now => { if (id !== gAnim) return; const k = Math.min(1, (now - t0) / d); tr.scrollLeft = from + (to - from) * (1 - Math.pow(1 - k, 4)); k < 1 ? requestAnimationFrame(step) : (tr.style.scrollSnapType = ""); };
   requestAnimationFrame(step);
 };
+
+// ---------- scheda prodotto: preferito, Completa il look, recensioni ----------
+const PC = { Giacche: "Pantaloni", Felpe: "Pantaloni", Camicie: "Pantaloni", Magliette: "Giacche", Pantaloni: "Giacche", Accessori: "Felpe" };
+const okSize = p => p.sizes.find(s => !p.outOfStockSizes.includes(s));
+let bdShift = 0;
+function bundle(id) {
+  const p = PRODUCTS.find(x => x.id === id), box = $("#pdpBundle"), c = PRODUCTS.filter(q => q.category === PC[p.category] && q.id !== id && okSize(q) && isPhoto(q));
+  if (!c.length || !okSize(p)) { box.innerHTML = ""; return; }
+  const q = c[(id + bdShift) % c.length], sum = p.price + q.price, disc = sum * BUNDLE_RATE;
+  const sel = (x, k) => `<select id="${k}" aria-label="Taglia ${esc(x.name)}">${x.sizes.map(s => `<option ${x.outOfStockSizes.includes(s) ? "disabled" : s === okSize(x) ? "selected" : ""}>${s}</option>`).join("")}</select>`;
+  box.innerHTML = `<h4>🎁 Completa il look <span class="bd-badge">−15%</span></h4><div class="bd-row"><div class="bd-item"><img src="${p.images[0]}" alt=""><b>${esc(p.name)}</b>${sel(p, "bdA")}</div><span class="bd-plus">+</span><div class="bd-item"><img src="${q.images[0]}" alt=""><b>${esc(q.name)}</b>${sel(q, "bdB")}</div></div>
+   <div class="bd-foot"><span><s>${formatEuro(sum)}</s> <strong>${formatEuro(sum - disc)}</strong><small>risparmi ${formatEuro(disc)}</small></span><span><button type="button" class="tw-btn alt" id="bdSwap">↻ Cambia capo</button> <button type="button" class="tw-btn" id="bdAdd">Aggiungi il look</button></span></div>`;
+  $("#bdSwap").onclick = () => { bdShift++; bundle(id); };
+  $("#bdAdd").onclick = () => { const tag = `L${id}-${q.id}`; addToCart(p.id, $("#bdA").value, 1, tag); addToCart(q.id, $("#bdB").value, 1, tag); closeProductModal(); showToast("🎁 Look aggiunto: −15% sul completo"); openCartDrawer(); };
+}
+const baseOpen = openProductModal;
+openProductModal = id => { baseOpen(id); bdShift = 0; let box = $("#pdpReviews");
+  if (!box) { const b = document.createElement("div"); b.id = "pdpBundle"; $("#pdpBuyNowBtn").parentElement.after(b);
+    box = document.createElement("div"); box.id = "pdpReviews"; $("#pdpSpecsList").after(box);
+    const f = document.createElement("button"); f.id = "pdpFav"; f.className = "tw-btn"; f.style.marginTop = "12px"; $("#pdpSpecsList").before(f); }
+  $("#pdpFav").dataset.id = id; $("#pdpFav").onclick = () => toggleFav(id); favUI(); bundle(id); drawReviews(id);
+  document.querySelectorAll("#pdpScrollTrack img").forEach(i => { i.decoding = "async"; i.decode && i.decode().catch(() => {}); }); };
+function drawReviews(id) {
+  const box = $("#pdpReviews"), list = LS(RK, {})[id] || [], me = uname(); let v = 0;
+  box.innerHTML = `<h4>Recensioni della community (${list.length})</h4>` + (list.map(r => `<div class="rv"><b>${esc(r.u)}</b> <span style="color:#e0a526">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</span><br>${esc(r.t)}</div>`).join("") || "<p>Ancora nessuna recensione: scrivi la prima!</p>")
+    + (me ? `<div class="rv-stars">${[1,2,3,4,5].map(n => `<button type="button" data-v="${n}">★</button>`).join("")}</div><textarea id="rvText" placeholder="Com'è il capo? Vestibilità, tessuto…"></textarea><button type="button" class="tw-btn" id="rvSend">Pubblica recensione</button>` : `<p><button type="button" class="tw-btn" id="rvLogin">Accedi per recensire</button></p>`);
+  const st = box.querySelectorAll(".rv-stars button");
+  st.forEach(b => b.onclick = () => { v = +b.dataset.v; st.forEach(x => x.classList.toggle("on", +x.dataset.v <= v)); });
+  if ($("#rvLogin")) $("#rvLogin").onclick = () => $("#openAuthBtn").click();
+  if ($("#rvSend")) $("#rvSend").onclick = () => { const t = $("#rvText").value.trim(); if (!v || t.length < 3) return showToast("Scegli le stelle e scrivi un commento");
+    const all = LS(RK, {}); (all[id] = all[id] || []).unshift({ u: me, s: v, t }); localStorage.setItem(RK, JSON.stringify(all)); showToast("Grazie per la recensione ★"); drawReviews(id); };
+}
