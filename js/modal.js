@@ -121,3 +121,76 @@ function closeProductModal() {
   document.getElementById("productModalBackdrop").classList.add("hidden");
   history.replaceState(null, "", window.location.pathname + window.location.search);
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const backdrop = document.getElementById("productModalBackdrop");
+  const trackEl = document.getElementById("pdpScrollTrack");
+
+  document.getElementById("closeProductModalBtn").addEventListener("click", closeProductModal);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeProductModal();
+  });
+
+  // Frecce carosello
+  document.getElementById("galleryPrevBtn").addEventListener("click", () => goToGallerySlide(currentSlideIndex - 1));
+  document.getElementById("galleryNextBtn").addEventListener("click", () => goToGallerySlide(currentSlideIndex + 1));
+
+  // Sincronizza miniature quando l'utente scrolla manualmente (touch/trackpad)
+  trackEl.addEventListener("scroll", () => {
+    if (!trackEl.clientWidth) return;
+    const idx = Math.round(trackEl.scrollLeft / trackEl.clientWidth);
+    if (idx !== currentSlideIndex) {
+      currentSlideIndex = idx;
+      syncGalleryIndicators(idx);
+    }
+  });
+
+  // Quantità +/-
+  const qtyInput = document.getElementById("pdpQtyInput");
+  document.getElementById("pdpQtyMinus").addEventListener("click", () => {
+    const val = Math.max(1, Number(qtyInput.value) - 1);
+    qtyInput.value = val;
+  });
+  document.getElementById("pdpQtyPlus").addEventListener("click", () => {
+    const val = Math.min(10, Number(qtyInput.value) + 1);
+    qtyInput.value = val;
+  });
+
+  // Aggiungi al carrello
+  document.getElementById("pdpAddToCartBtn").addEventListener("click", () => {
+    if (!currentModalProduct) return;
+    const qty = Number(qtyInput.value) || 1;
+    addToCart(currentModalProduct.id, currentSelectedSize, qty);
+    closeProductModal();
+    openCartDrawer();
+  });
+
+  // Acquista ora -> aggiunge e apre subito il checkout
+  document.getElementById("pdpBuyNowBtn").addEventListener("click", () => {
+    if (!currentModalProduct) return;
+    const qty = Number(qtyInput.value) || 1;
+    addToCart(currentModalProduct.id, currentSelectedSize, qty);
+    closeProductModal();
+    if (typeof openCheckoutModal === "function") {
+      openCheckoutModal();
+    }
+  });
+
+  // Guida alle taglie
+  const sizeGuideBackdrop = document.getElementById("sizeGuideBackdrop");
+  document.getElementById("openSizeGuideBtn").addEventListener("click", () => {
+    sizeGuideBackdrop.classList.remove("hidden");
+  });
+  document.getElementById("closeSizeGuideBtn").addEventListener("click", () => {
+    sizeGuideBackdrop.classList.add("hidden");
+  });
+  sizeGuideBackdrop.addEventListener("click", (e) => {
+    if (e.target === sizeGuideBackdrop) sizeGuideBackdrop.classList.add("hidden");
+  });
+
+  // Supporto apertura diretta da hash (#prodotto-1)
+  if (window.location.hash.startsWith("#prodotto-")) {
+    const id = Number(window.location.hash.replace("#prodotto-", ""));
+    if (id) openProductModal(id);
+  }
+});
