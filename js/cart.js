@@ -61,3 +61,13 @@ function addToCart(productId, size = "M", quantity = 1, bundle = null) {
 
   showToast(`✓ Aggiunto: ${product.name} (Taglia ${size})`);
 }
+
+function updateCartQuantity(index, delta) {
+  if (!cartItems[index]) return;
+  cartItems[index].quantity += delta;
+  if (cartItems[index].quantity <= 0) {
+    cartItems.splice(index, 1);
+  }
+  saveCartState();
+  renderCart();
+}
