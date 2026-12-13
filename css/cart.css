@@ -27,3 +27,16 @@
 .cart-drawer.open {
   transform: translateX(0);
 }
+
+.cart-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-header h3 {
+  font-size: 1.3rem;
+  color: var(--forest-900);
+}
