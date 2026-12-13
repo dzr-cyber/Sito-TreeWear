@@ -126,3 +126,16 @@ document.addEventListener("DOMContentLoaded", () => {
   authBackdrop.addEventListener("click", (e) => {
     if (e.target === authBackdrop) authBackdrop.classList.add("hidden");
   });
+
+  // Tab switch Login / Register
+  document.querySelectorAll(".auth-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".auth-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const target = tab.dataset.authTab;
+      loginForm.classList.toggle("hidden", target !== "login");
+      registerForm.classList.toggle("hidden", target !== "register");
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("registerError").textContent = "";
+    });
+  });
