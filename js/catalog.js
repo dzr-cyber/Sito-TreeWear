@@ -38,3 +38,61 @@ function getFilteredProducts() {
     return a.id - b.id;
   });
 }
+
+function renderCatalog() {
+  const grid = document.getElementById("productsGrid");
+  const emptyState = document.getElementById("emptyCatalog");
+  const filtered = getFilteredProducts();
+
+  document.getElementById("visibleCount").textContent = filtered.length;
+  document.getElementById("totalCount").textContent = PRODUCTS.length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "";
+    emptyState.classList.remove("hidden");
+    return;
+  }
+
+  emptyState.classList.add("hidden");
+
+  grid.innerHTML = filtered.map((product, index) => {
+    const hoverImg = product.images[1] || product.images[0];
+    const defaultSize = product.sizes.find(s => !product.outOfStockSizes.includes(s)) || product.sizes[0];
+
+    const sizesHtml = product.sizes.map(s => {
+      const isOut = product.outOfStockSizes.includes(s);
+      return `<span class="mini-size-tag ${isOut ? "out" : ""}">${s}</span>`;
+    }).join("");
+
+    return `
+      <article class="product-card" style="animation-delay: ${Math.min(index, 8) * 35}ms">
+        <div class="card-media" onclick="openProductModal(${product.id})">
+          <img src="${product.images[0]}" alt="${product.name}" loading="lazy" />
+          <img src="${hoverImg}" alt="${product.name} dettaglio" class="hover-img" loading="lazy" />
+          <div class="card-badges">
+            <span class="badge-eco">🌱 ${product.ecoBadge}</span>
+            <span class="badge-gender">${product.gender}</span>
+          </div>
+          <button type="button" class="card-quick-view">👁 Scegli Taglia &amp; Foto</button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>${product.category}</span>
+            <span>★ ${product.rating.toFixed(1)} (${product.reviews})</span>
+          </div>
+          <h3 class="card-title" onclick="openProductModal(${product.id})">${product.name}</h3>
+          <p class="card-desc">${product.description}</p>
+          <div class="card-sizes-preview" title="Taglie disponibili">
+            ${sizesHtml}
+          </div>
+          <div class="card-footer">
+            <span class="card-price">${formatEuro(product.price)}</span>
+            <button type="button" class="btn-card-add" onclick="addToCart(${product.id}, '${defaultSize}', 1)">
+              + Carrello (${defaultSize})
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
