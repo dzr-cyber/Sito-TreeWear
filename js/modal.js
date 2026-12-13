@@ -82,3 +82,12 @@ function goToGallerySlide(index) {
   });
   syncGalleryIndicators(currentSlideIndex);
 }
+
+function syncGalleryIndicators(activeIdx) {
+  document.querySelectorAll(".pdp-thumb-btn").forEach((btn, i) => {
+    btn.classList.toggle("active", i === activeIdx);
+  });
+  document.querySelectorAll(".pdp-dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === activeIdx);
+  });
+}
