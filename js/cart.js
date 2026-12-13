@@ -151,3 +151,56 @@ function calcBundleDiscount() {
   });
   return Object.values(g).reduce((a, b) => a + (b.ids.size >= 2 ? b.sum * BUNDLE_RATE : 0), 0);
 }
+
+function calculateCartTotals() {
+  let subtotal = 0;
+  let totalCount = 0;
+  let treesPlanted = 0;
+
+  cartItems.forEach(item => {
+    const product = PRODUCTS.find(p => p.id === item.productId);
+    if (product) {
+      subtotal += product.price * item.quantity;
+      totalCount += item.quantity;
+      treesPlanted += (product.id === 12 ? 2 : 1) * item.quantity;
+    }
+  });
+
+  // Verifica validità codice attivo
+  if (activePromoCode === "BENVENUTO10" && !isFirstPurchaseEligible()) {
+    activePromoCode = "";
+    saveCartState();
+  }
+
+  let discountRate = 0;
+  if (isVipCode(activePromoCode)) {
+    discountRate = 1.0;
+  } else if (activePromoCode === "BENVENUTO10") {
+    discountRate = 0.10;
+  }
+
+  const bundleDiscount = calcBundleDiscount();
+  const base = subtotal - bundleDiscount;
+  const discountAmount = base * discountRate;
+  const discountedSubtotal = Math.max(0, base - discountAmount);
+
+  // Spedizione gratuita se subtotale >= 50€ oppure sconto 100% oppure carrello vuoto
+  let shipping = 0;
+  if (totalCount > 0 && discountRate < 1.0 && base < FREE_SHIPPING_THRESHOLD) {
+    shipping = BASE_SHIPPING_COST;
+  }
+
+  const total = discountRate === 1.0 ? 0 : discountedSubtotal + shipping;
+
+  return {
+    subtotal,
+    bundleDiscount,
+    discountRate,
+    discountAmount,
+    shipping,
+    total,
+    totalCount,
+    treesPlanted,
+    promoCode: activePromoCode
+  };
+}
