@@ -5,3 +5,68 @@
 let currentModalProduct = null;
 let currentSelectedSize = "M";
 let currentSlideIndex = 0;
+
+function openProductModal(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+
+  currentModalProduct = product;
+  currentSlideIndex = 0;
+
+  // Seleziona la prima taglia disponibile
+  const firstAvailable = product.sizes.find(s => !product.outOfStockSizes.includes(s)) || product.sizes[0];
+  currentSelectedSize = firstAvailable;
+
+  // Popola testi
+  document.getElementById("pdpBreadcrumb").textContent = `TreeWear / ${product.category} / ${product.gender}`;
+  document.getElementById("modalProductTitle").textContent = product.name;
+  document.getElementById("pdpRatingText").textContent = `${product.rating.toFixed(1)} (${product.reviews} recensioni verificate)`;
+  document.getElementById("pdpPrice").textContent = formatEuro(product.price);
+  document.getElementById("pdpDescription").textContent = product.description;
+
+  // Passaporto Eco
+  document.getElementById("pdpMaterial").textContent = product.material;
+  document.getElementById("pdpWater").textContent = product.waterSaved;
+  document.getElementById("pdpCo2").textContent = `-${product.co2Saved} kg`;
+
+  // Specifiche bullet
+  document.getElementById("pdpSpecsList").innerHTML = product.specs.map(s => `<li>${s}</li>`).join("");
+
+  // Galleria immagini scrollabile (stile Amazon)
+  const thumbsEl = document.getElementById("pdpThumbs");
+  const trackEl = document.getElementById("pdpScrollTrack");
+  const dotsEl = document.getElementById("pdpDots");
+
+  thumbsEl.innerHTML = product.images.map((src, idx) => `
+    <button type="button" class="pdp-thumb-btn ${idx === 0 ? "active" : ""}" data-slide-idx="${idx}" aria-label="Vista ${idx + 1}">
+      <img src="${src}" alt="${product.name} vista ${idx + 1}" />
+    </button>
+  `).join("");
+
+  trackEl.innerHTML = product.images.map((src, idx) => `
+    <div class="pdp-slide">
+      <img src="${src}" alt="${product.name} foto ${idx + 1}" />
+    </div>
+  `).join("");
+
+  dotsEl.innerHTML = product.images.map((_, idx) => `
+    <button type="button" class="pdp-dot ${idx === 0 ? "active" : ""}" data-slide-idx="${idx}" aria-label="Slide ${idx + 1}"></button>
+  `).join("");
+
+  trackEl.scrollLeft = 0;
+
+  // Click su miniature e puntini
+  document.querySelectorAll("[data-slide-idx]").forEach(el => {
+    el.addEventListener("click", () => {
+      goToGallerySlide(Number(el.dataset.slideIdx));
+    });
+  });
+
+  // Taglie
+  renderModalSizes(product);
+  document.getElementById("pdpQtyInput").value = 1;
+
+  // Mostra modale e aggiorna hash URL
+  document.getElementById("productModalBackdrop").classList.remove("hidden");
+  history.replaceState(null, "", `#prodotto-${product.id}`);
+}
