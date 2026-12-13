@@ -908,3 +908,17 @@ button, input, select {
 .btn-card-add:hover {
   background: var(--forest-700);
 }
+
+/* Empty Catalog */
+.empty-catalog {
+  text-align: center;
+  padding: 64px 20px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-light);
+}
+
+.empty-icon {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+}
