@@ -85,3 +85,11 @@ body,.product-card,.site-header{transition:background-color .4s,color .4s}
 [data-theme=dark] img{filter:none}
 
 [data-theme=dark] .fav-chip{color:#95d5b2}[data-theme=dark] .fav-chip.on{color:#fff}
+
+/* header compatto + cuoricino sotto il badge */
+.heart{top:54px}
+#tutorialBtn{white-space:nowrap;padding:8px 14px}
+.header-actions{gap:8px}
+.nav-link{padding-left:10px;padding-right:10px}
+@media(max-width:1440px){.eco-pill{display:none}}
+@media(max-width:1180px){#tutorialBtn{font-size:0;padding:0;width:38px;height:38px;border-radius:50%}#tutorialBtn::before{content:"▶";font-size:14px}.authHeaderLabel,#authHeaderLabel{display:none}}
