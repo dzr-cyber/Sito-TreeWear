@@ -65,3 +65,17 @@ button, input, select {
 .hidden {
   display: none !important;
 }
+
+/* Announcement Bar */
+.announcement-bar {
+  background: var(--forest-900);
+  color: #f3f1e8;
+  font-size: 0.84rem;
+  padding: 9px 16px;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+.announcement-bar strong {
+  color: #95d5b2;
+}
