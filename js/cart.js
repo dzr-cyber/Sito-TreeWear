@@ -307,3 +307,9 @@ function renderCart() {
     discountRow.classList.add("hidden");
   }
 }
+
+function openCartDrawer() {
+  document.getElementById("cartBackdrop").classList.remove("hidden");
+  document.getElementById("cartDrawer").classList.add("open");
+  renderCart();
+}
