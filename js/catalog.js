@@ -155,3 +155,50 @@ function initScrollAnimations() {
     document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 18);
   });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderCatalog();
+  initScrollAnimations();
+
+  // Category pills
+  document.querySelectorAll(".cat-pill").forEach(btn => {
+    btn.addEventListener("click", () => setCategoryFilter(btn.dataset.category));
+  });
+
+  // Header nav buttons
+  document.querySelectorAll(".nav-link").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setCategoryFilter(btn.dataset.navCat);
+      document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // Footer category links
+  document.querySelectorAll("[data-footer-cat]").forEach(link => {
+    link.addEventListener("click", () => setCategoryFilter(link.dataset.footerCat));
+  });
+
+  // Search, Gender, Size, Sort
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    filterState.search = e.target.value;
+    renderCatalog();
+  });
+
+  document.getElementById("genderFilter").addEventListener("change", (e) => {
+    filterState.gender = e.target.value;
+    renderCatalog();
+  });
+
+  document.getElementById("sizeFilter").addEventListener("change", (e) => {
+    filterState.size = e.target.value;
+    renderCatalog();
+  });
+
+  document.getElementById("sortSelect").addEventListener("change", (e) => {
+    filterState.sort = e.target.value;
+    renderCatalog();
+  });
+
+  document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+  document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+});
