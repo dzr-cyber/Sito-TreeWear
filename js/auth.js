@@ -35,6 +35,33 @@ function getCurrentUser() {
   return users.find(u => u.username.toLowerCase() === username.toLowerCase()) || null;
 }
 
+// ---------- Profilo: taglia abituale e sezione preferita ----------
+const GUEST_SIZE_KEY = "treewear_size_v1";
+function recommendSize(h, w) {
+  let i = w < 60 ? 0 : w < 72 ? 1 : w < 85 ? 2 : w < 98 ? 3 : 4;
+  if (h > 188) i = Math.min(4, i + 1);
+  if (h < 165) i = Math.max(0, i - 1);
+  return ["XS", "S", "M", "L", "XL"][i];
+}
+function getMySize() { const u = getCurrentUser(); return (u && u.size) || localStorage.getItem(GUEST_SIZE_KEY) || ""; }
+function getMyPref() { const u = getCurrentUser(); return (u && u.pref) || ""; }
+function updateProfile(patch) {
+  const u = getCurrentUser();
+  if (!u) { if ("size" in patch) { patch.size ? localStorage.setItem(GUEST_SIZE_KEY, patch.size) : localStorage.removeItem(GUEST_SIZE_KEY); } return; }
+  const users = getAllUsers(), i = users.findIndex(x => x.username.toLowerCase() === u.username.toLowerCase());
+  if (i < 0) return;
+  Object.assign(users[i], patch); saveAllUsers(users);
+}
+// Taglia salvata, solo se il capo la ha disponibile
+function preferredSize(p) { const m = getMySize(); return m && p.sizes.includes(m) && !p.outOfStockSizes.includes(m) ? m : null; }
+function profileChanged(apply) { document.dispatchEvent(new CustomEvent("tw-profile", { detail: { apply: !!apply } })); }
+function renderPrefChips(u) {
+  [["profileSizeChoice", "size", u && u.size], ["profilePrefChoice", "pref", (u && u.pref) || "Tutto"]].forEach(([id, key, val]) => {
+    const box = document.getElementById(id); if (!box) return;
+    box.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset[key] === val));
+  });
+}
+
 function isFirstPurchaseEligible() {
   const user = getCurrentUser();
   if (!user) return true; // Utente ospite o nuovo: primo acquisto idoneo
@@ -68,6 +95,7 @@ function updateAuthUI() {
 
     document.getElementById("profileAvatar").textContent = user.username.charAt(0).toUpperCase();
     document.getElementById("profileUsernameDisplay").textContent = user.username;
+    renderPrefChips(user);
 
     const statusBadge = document.getElementById("profileOrderStatusBadge");
     if (isFirstPurchaseEligible()) {
@@ -165,6 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateAuthUI();
     authBackdrop.classList.add("hidden");
     showToast(`Benvenuto, ${found.username}! 🌱`);
+    profileChanged(true);
   });
 
   // Register Submit
@@ -194,20 +223,41 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    users.push({ username, password, orders: [] });
+    const chosen = sel => { const b = document.querySelector(`#${sel} .on`); return b ? (b.dataset.size || b.dataset.pref) : ""; };
+    const hh = +document.getElementById("regHeight").value, ww = +document.getElementById("regWeight").value;
+    let size = chosen("regSizeChoice"), pref = chosen("regPrefChoice");
+    if (!size && hh >= 140 && hh <= 210 && ww >= 40 && ww <= 160) size = recommendSize(hh, ww);
+    users.push({ username, password, orders: [], size, pref: pref || "Tutto", height: hh || "", weight: ww || "" });
     saveAllUsers(users);
     localStorage.setItem(AUTH_SESSION_KEY, username);
     registerForm.reset();
     errEl.textContent = "";
     updateAuthUI();
     authBackdrop.classList.add("hidden");
-    showToast(`Account creato! Usa BENVENUTO10 per il 10% sul primo ordine 🎁`);
+    showToast(size ? `Account creato! Taglia ${size} salvata 🎁 Usa BENVENUTO10 per il 10%` : `Account creato! Usa BENVENUTO10 per il 10% sul primo ordine 🎁`);
+    document.querySelectorAll("#registerForm .size-choice .on").forEach(b => b.classList.remove("on"));
+    profileChanged(true);
   });
+
+  // Chip taglia/preferenze (registrazione e profilo)
+  document.querySelectorAll(".size-choice").forEach(box => box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const key = b.dataset.size !== undefined ? "size" : "pref", was = b.classList.contains("on");
+    box.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    if (!was) b.classList.add("on");
+    if (box.id.startsWith("profile")) {
+      const val = was ? (key === "pref" ? "Tutto" : "") : b.dataset[key];
+      updateProfile({ [key]: val }); renderPrefChips(getCurrentUser());
+      showToast(key === "size" ? (val ? `Taglia ${val} salvata ✓` : "Taglia rimossa") : `Sezione preferita: ${val} ✓`);
+      profileChanged(key === "pref");
+    }
+  }));
 
   // Logout
   document.getElementById("logoutBtn").addEventListener("click", () => {
     localStorage.removeItem(AUTH_SESSION_KEY);
     updateAuthUI();
     showToast("Disconnessione effettuata.");
+    profileChanged(false);
   });
 });

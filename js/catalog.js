@@ -57,11 +57,12 @@ function renderCatalog() {
 
   grid.innerHTML = filtered.map((product, index) => {
     const hoverImg = product.images[1] || product.images[0];
-    const defaultSize = product.sizes.find(s => !product.outOfStockSizes.includes(s)) || product.sizes[0];
+    const defaultSize = (typeof preferredSize === "function" && preferredSize(product)) || product.sizes.find(s => !product.outOfStockSizes.includes(s)) || product.sizes[0];
+    const mySize = typeof getMySize === "function" ? getMySize() : "";
 
     const sizesHtml = product.sizes.map(s => {
       const isOut = product.outOfStockSizes.includes(s);
-      return `<span class="mini-size-tag ${isOut ? "out" : ""}">${s}</span>`;
+      return `<span class="mini-size-tag ${isOut ? "out" : ""} ${s === mySize ? "mine" : ""}">${s}</span>`;
     }).join("");
 
     return `
