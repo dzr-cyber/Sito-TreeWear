@@ -1,5 +1,5 @@
 /* =========================================================
-   TREEWEAR — CATALOGO PRODOTTI DINAMICO (62 ARTICOLI SOSTENIBILI)
+   TREEWEAR — CATALOGO PRODOTTI DINAMICO (54 CAPI SOSTENIBILI)
    Nota: Le immagini sono salvate in img/ e possono essere
    sostituite liberamente mantenendo i rispettivi path.
    ========================================================= */
@@ -186,98 +186,6 @@ const PRODUCTS = [
       "Trattamento idrorepellente ecologico senza PFC/PFAS",
       "Richiudibile nella propria tasca interna",
       "Cappuccio regolabile con visiera protettiva"
-    ]
-  },
-  {
-    id: 9,
-    name: "T-Shirt Donna Flora Sage",
-    category: "Magliette",
-    gender: "Donna",
-    price: 36.00,
-    rating: 4.9,
-    reviews: 85,
-    material: "70% Bambù Organico, 30% Cotone Bio",
-    waterSaved: "3.100 L",
-    co2Saved: 4.4,
-    ecoBadge: "Fibra di Bambù",
-    sizes: ["XS", "S", "M", "L"],
-    outOfStockSizes: [],
-    images: ["img/prod-9-main.png", "img/prod-9-alt.png"],
-    description: "T-shirt donna dal drappeggio setoso in fibra di bambù e cotone organico con illustrazione botanica stampata ad acqua.",
-    specs: [
-      "Tessuto ultra-morbido e naturalmente termoregolatore",
-      "Stampa serigrafica con inchiostri vegetali ad acqua",
-      "Taglio leggermente sfiancato con scollo morbido",
-      "100% Vegan Approved by PETA"
-    ]
-  },
-  {
-    id: 10,
-    name: "Pantaloni Lino & Canapa Sabbiati",
-    category: "Pantaloni",
-    gender: "Donna",
-    price: 78.00,
-    rating: 4.8,
-    reviews: 47,
-    material: "60% Lino Europeo, 40% Canapa Bio",
-    waterSaved: "4.300 L",
-    co2Saved: 6.9,
-    ecoBadge: "Lino Europeo",
-    sizes: ["XS", "S", "M", "L"],
-    outOfStockSizes: ["XS"],
-    images: ["img/prod-10-main.png", "img/prod-10-alt.png"],
-    description: "Pantaloni wide-leg a vita alta color sabbia naturale, freschi e leggeri, completi di cintura intrecciata coordinata.",
-    specs: [
-      "Lino coltivato in Europa a basso fabbisogno idrico",
-      "Zero microplastiche rilasciate durante il lavaggio",
-      "Tasche laterali profonde e pinces frontali",
-      "Cintura removibile inclusa"
-    ]
-  },
-  {
-    id: 11,
-    name: "Cropped Hoodie Aurora Argilla",
-    category: "Felpe",
-    gender: "Donna",
-    price: 64.00,
-    rating: 5.0,
-    reviews: 61,
-    material: "100% Cotone Bio Tinto con Argilla",
-    waterSaved: "3.500 L",
-    co2Saved: 5.4,
-    ecoBadge: "Tinta Botanica",
-    sizes: ["XS", "S", "M", "L"],
-    outOfStockSizes: [],
-    images: ["img/prod-11-main.png", "img/prod-11-alt.png"],
-    description: "Felpa cropped donna tonalità rosa argilla ottenuta esclusivamente da pigmenti minerali naturali ed estratti di melograno.",
-    specs: [
-      "Tintura 100% naturale senza fissativi chimici",
-      "Cotone organico 380 GSM spazzolato internamente",
-      "Spalle scese per un comfort quotidiano",
-      "Ogni capo presenta sfumature uniche"
-    ]
-  },
-  {
-    id: 12,
-    name: "Tote Bag Reforest Canvas",
-    category: "Accessori",
-    gender: "Unisex",
-    price: 24.00,
-    rating: 4.9,
-    reviews: 112,
-    material: "100% Canvas di Cotone Riciclato 16oz",
-    waterSaved: "1.900 L",
-    co2Saved: 2.8,
-    ecoBadge: "+2 Alberi",
-    sizes: ["M"],
-    outOfStockSizes: [],
-    images: ["img/prod-12-main.png", "img/prod-12-alt.png"],
-    description: "Shopper tote bag ultra-resistente da 16 oz con tasca interna imbottita per laptop fino a 15 pollici e chiusura a bottone.",
-    specs: [
-      "Canvas grezzo spessore 16 oz in cotone riciclato pre-consumo",
-      "Scomparto interno dedicato per laptop e borraccia",
-      "Manici rinforzati a croce per carichi fino a 18 kg",
-      "Finanzia direttamente 2 alberi nelle foreste alpine"
     ]
   },
 {
@@ -1613,282 +1521,200 @@ const PRODUCTS = [
     "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
     "Lavaggio a 30° per una lunga durata"
   ]
-},
-{
-  "id": 53,
-  "name": "Beanie Lana Riciclata",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 24.0,
+},{
+  "id": 63,
+  "name": "Giacca Workwear Muschio",
+  "category": "Giacche",
+  "gender": "Uomo",
+  "price": 129.0,
   "rating": 4.8,
-  "reviews": 61,
-  "material": "100% Lana Riciclata",
-  "waterSaved": "4.261 L",
-  "co2Saved": 5.1,
-  "ecoBadge": "Lana Riciclata",
+  "reviews": 31,
+  "material": "100% Cotone Organico Canvas 380g, colletto in velluto a coste",
+  "waterSaved": "3.131 L",
+  "co2Saved": 7.1,
+  "ecoBadge": "Canvas Bio",
   "sizes": [
-    "Unica"
+    "S",
+    "M",
+    "L",
+    "XL"
   ],
-  "outOfStockSizes": [],
+  "outOfStockSizes": [
+    "S"
+  ],
   "images": [
-    "img/prodotti/p53-1.svg",
-    "img/prodotti/p53-2.svg"
+    "img/prodotti/p63-1.jpg",
+    "img/prodotti/p63-2.jpg",
+    "img/prodotti/p63-3.jpg"
   ],
-  "description": "Berretto a coste in lana riciclata, caldo e morbido, con risvolto doppio.",
+  "description": "Giacca da lavoro in canvas robusto con colletto in velluto a coste, quattro tasche e piccolo albero ricamato sul petto.",
   "specs": [
-    "Materiale: 100% Lana Riciclata",
+    "Materiale: 100% Cotone Organico Canvas 380g, colletto in velluto a coste",
     "Tinture a basso impatto idrico, senza metalli pesanti",
     "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
     "Lavaggio a 30° per una lunga durata"
   ]
 },
 {
-  "id": 54,
-  "name": "Cappellino Canapa & Cotone",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 29.0,
+  "id": 64,
+  "name": "Giacca Workwear Notte",
+  "category": "Giacche",
+  "gender": "Uomo",
+  "price": 129.0,
   "rating": 4.5,
-  "reviews": 74,
-  "material": "60% Canapa, 40% Cotone Bio",
-  "waterSaved": "4.398 L",
-  "co2Saved": 5.8,
-  "ecoBadge": "Canapa & Cotone",
+  "reviews": 44,
+  "material": "100% Cotone Organico Canvas 380g, colletto in velluto a coste",
+  "waterSaved": "3.268 L",
+  "co2Saved": 7.8,
+  "ecoBadge": "Canvas Bio",
   "sizes": [
-    "Unica"
+    "S",
+    "M",
+    "L",
+    "XL"
   ],
   "outOfStockSizes": [],
   "images": [
-    "img/prodotti/p54-1.svg",
-    "img/prodotti/p54-2.svg"
+    "img/prodotti/p64-1.jpg",
+    "img/prodotti/p64-2.jpg",
+    "img/prodotti/p64-3.jpg"
   ],
-  "description": "Cappellino a sei pannelli con chiusura regolabile in metallo riciclato.",
+  "description": "Giacca da lavoro in canvas robusto con colletto in velluto a coste, quattro tasche e piccolo albero ricamato sul petto. Colorazione notte.",
   "specs": [
-    "Materiale: 60% Canapa, 40% Cotone Bio",
+    "Materiale: 100% Cotone Organico Canvas 380g, colletto in velluto a coste",
     "Tinture a basso impatto idrico, senza metalli pesanti",
     "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
     "Lavaggio a 30° per una lunga durata"
   ]
 },
 {
-  "id": 55,
-  "name": "Calze Cotone Bio (set da 3)",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 18.0,
+  "id": 65,
+  "name": "Giacca Workwear Bordeaux",
+  "category": "Giacche",
+  "gender": "Uomo",
+  "price": 129.0,
   "rating": 4.8,
-  "reviews": 87,
-  "material": "80% Cotone Bio, 18% Poliammide, 2% Elastan",
-  "waterSaved": "2.035 L",
-  "co2Saved": 6.5,
-  "ecoBadge": "Cotone Bio",
+  "reviews": 57,
+  "material": "100% Cotone Organico Canvas 380g, colletto in velluto a coste",
+  "waterSaved": "3.405 L",
+  "co2Saved": 3.5,
+  "ecoBadge": "Canvas Bio",
   "sizes": [
-    "Unica"
+    "S",
+    "M",
+    "L",
+    "XL"
   ],
-  "outOfStockSizes": [],
+  "outOfStockSizes": [
+    "XL"
+  ],
   "images": [
-    "img/prodotti/p55-1.svg",
-    "img/prodotti/p55-2.svg"
+    "img/prodotti/p65-1.jpg",
+    "img/prodotti/p65-2.jpg",
+    "img/prodotti/p65-3.jpg"
   ],
-  "description": "Tre paia di calze in cotone biologico con tallone rinforzato e polsino a coste.",
+  "description": "Giacca da lavoro in canvas robusto con colletto in velluto a coste, quattro tasche e piccolo albero ricamato sul petto. Colorazione bordeaux.",
   "specs": [
-    "Materiale: 80% Cotone Bio, 18% Poliammide, 2% Elastan",
+    "Materiale: 100% Cotone Organico Canvas 380g, colletto in velluto a coste",
     "Tinture a basso impatto idrico, senza metalli pesanti",
     "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
     "Lavaggio a 30° per una lunga durata"
   ]
 },
 {
-  "id": 56,
-  "name": "Borraccia Inox 500 ml",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 26.0,
+  "id": 66,
+  "name": "Giacca Workwear Foresta Donna",
+  "category": "Giacche",
+  "gender": "Donna",
+  "price": 129.0,
   "rating": 4.5,
-  "reviews": 20,
-  "material": "Acciaio inox 18/8 riciclato",
-  "waterSaved": "2.172 L",
-  "co2Saved": 7.2,
-  "ecoBadge": "Acciaio Riciclato",
+  "reviews": 70,
+  "material": "100% Cotone Organico Canvas 380g, colletto in velluto a coste",
+  "waterSaved": "3.542 L",
+  "co2Saved": 4.2,
+  "ecoBadge": "Canvas Bio",
   "sizes": [
-    "Unica"
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
   ],
   "outOfStockSizes": [],
   "images": [
-    "img/prodotti/p56-1.svg",
-    "img/prodotti/p56-2.svg"
+    "img/prodotti/p66-1.jpg",
+    "img/prodotti/p66-2.jpg",
+    "img/prodotti/p66-3.jpg"
   ],
-  "description": "Borraccia isolata che mantiene il freddo 24 ore e il caldo 12, senza BPA.",
+  "description": "Giacca da lavoro in canvas robusto con colletto in velluto a coste, quattro tasche e piccolo albero ricamato sul petto.",
   "specs": [
-    "Materiale: Acciaio inox 18/8 riciclato",
+    "Materiale: 100% Cotone Organico Canvas 380g, colletto in velluto a coste",
     "Tinture a basso impatto idrico, senza metalli pesanti",
     "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
     "Lavaggio a 30° per una lunga durata"
   ]
 },
 {
-  "id": 57,
-  "name": "Quaderno Carta Riciclata A5",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 12.0,
+  "id": 67,
+  "name": "Giacca Workwear Petrolio Donna",
+  "category": "Giacche",
+  "gender": "Donna",
+  "price": 129.0,
   "rating": 4.8,
-  "reviews": 33,
-  "material": "Carta 100% riciclata FSC",
-  "waterSaved": "2.309 L",
-  "co2Saved": 7.9,
-  "ecoBadge": "Carta Riciclata",
+  "reviews": 83,
+  "material": "100% Cotone Organico Canvas 380g, colletto in velluto a coste",
+  "waterSaved": "3.679 L",
+  "co2Saved": 4.9,
+  "ecoBadge": "Canvas Bio",
   "sizes": [
-    "Unica"
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
   ],
   "outOfStockSizes": [],
   "images": [
-    "img/prodotti/p57-1.svg",
-    "img/prodotti/p57-2.svg"
+    "img/prodotti/p67-1.jpg",
+    "img/prodotti/p67-2.jpg",
+    "img/prodotti/p67-3.jpg"
   ],
-  "description": "Quaderno A5 con 120 pagine a righe, copertina rigida e elastico di chiusura.",
+  "description": "Giacca da lavoro in canvas robusto con colletto in velluto a coste, quattro tasche e piccolo albero ricamato sul petto. Colorazione petrolio.",
   "specs": [
-    "Materiale: Carta 100% riciclata FSC",
+    "Materiale: 100% Cotone Organico Canvas 380g, colletto in velluto a coste",
     "Tinture a basso impatto idrico, senza metalli pesanti",
     "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
     "Lavaggio a 30° per una lunga durata"
   ]
 },
 {
-  "id": 58,
-  "name": "Portafoglio in Sughero",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 39.0,
+  "id": 68,
+  "name": "Giacca Workwear Bordeaux Donna",
+  "category": "Giacche",
+  "gender": "Donna",
+  "price": 129.0,
   "rating": 4.5,
-  "reviews": 46,
-  "material": "Sughero portoghese, fodera cotone bio",
-  "waterSaved": "2.446 L",
-  "co2Saved": 3.6,
-  "ecoBadge": "Sughero Naturale",
+  "reviews": 16,
+  "material": "100% Cotone Organico Canvas 380g, colletto in velluto a coste",
+  "waterSaved": "3.816 L",
+  "co2Saved": 5.6,
+  "ecoBadge": "Canvas Bio",
   "sizes": [
-    "Unica"
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
   ],
   "outOfStockSizes": [],
   "images": [
-    "img/prodotti/p58-1.svg",
-    "img/prodotti/p58-2.svg"
+    "img/prodotti/p68-1.jpg",
+    "img/prodotti/p68-2.jpg",
+    "img/prodotti/p68-3.jpg"
   ],
-  "description": "Portafoglio sottile in sughero vegano con sei tasche per carte e banconote.",
+  "description": "Giacca da lavoro in canvas robusto con colletto in velluto a coste, quattro tasche e piccolo albero ricamato sul petto. Colorazione bordeaux.",
   "specs": [
-    "Materiale: Sughero portoghese, fodera cotone bio",
-    "Tinture a basso impatto idrico, senza metalli pesanti",
-    "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
-    "Lavaggio a 30° per una lunga durata"
-  ]
-},
-{
-  "id": 59,
-  "name": "Occhiali da Sole Bio-Acetato",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 59.0,
-  "rating": 4.8,
-  "reviews": 59,
-  "material": "Acetato di cellulosa bio, lenti UV400",
-  "waterSaved": "2.583 L",
-  "co2Saved": 4.3,
-  "ecoBadge": "Bio-Acetato",
-  "sizes": [
-    "Unica"
-  ],
-  "outOfStockSizes": [],
-  "images": [
-    "img/prodotti/p59-1.svg",
-    "img/prodotti/p59-2.svg"
-  ],
-  "description": "Occhiali con montatura in bio-acetato e lenti polarizzate UV400.",
-  "specs": [
-    "Materiale: Acetato di cellulosa bio, lenti UV400",
-    "Tinture a basso impatto idrico, senza metalli pesanti",
-    "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
-    "Lavaggio a 30° per una lunga durata"
-  ]
-},
-{
-  "id": 60,
-  "name": "Cintura Cotone Riciclato",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 32.0,
-  "rating": 4.5,
-  "reviews": 72,
-  "material": "Cotone riciclato intrecciato",
-  "waterSaved": "2.720 L",
-  "co2Saved": 5.0,
-  "ecoBadge": "Cotone Riciclato",
-  "sizes": [
-    "Unica"
-  ],
-  "outOfStockSizes": [],
-  "images": [
-    "img/prodotti/p60-1.svg",
-    "img/prodotti/p60-2.svg"
-  ],
-  "description": "Cintura intrecciata in cotone riciclato con fibbia in metallo, regolabile.",
-  "specs": [
-    "Materiale: Cotone riciclato intrecciato",
-    "Tinture a basso impatto idrico, senza metalli pesanti",
-    "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
-    "Lavaggio a 30° per una lunga durata"
-  ]
-},
-{
-  "id": 61,
-  "name": "Portachiavi Foglia in Legno",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 9.0,
-  "rating": 4.8,
-  "reviews": 85,
-  "material": "Legno di faggio FSC",
-  "waterSaved": "2.857 L",
-  "co2Saved": 5.7,
-  "ecoBadge": "Legno FSC",
-  "sizes": [
-    "Unica"
-  ],
-  "outOfStockSizes": [],
-  "images": [
-    "img/prodotti/p61-1.svg",
-    "img/prodotti/p61-2.svg"
-  ],
-  "description": "Portachiavi a forma di foglia in legno certificato FSC, inciso al laser.",
-  "specs": [
-    "Materiale: Legno di faggio FSC",
-    "Tinture a basso impatto idrico, senza metalli pesanti",
-    "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
-    "Lavaggio a 30° per una lunga durata"
-  ]
-},
-{
-  "id": 62,
-  "name": "Carta Regalo «Pianta un Albero»",
-  "category": "Accessori",
-  "gender": "Unisex",
-  "price": 15.0,
-  "rating": 4.5,
-  "reviews": 18,
-  "material": "Carta riciclata con seme incluso",
-  "waterSaved": "2.994 L",
-  "co2Saved": 6.4,
-  "ecoBadge": "Albero Piantato",
-  "sizes": [
-    "Unica"
-  ],
-  "outOfStockSizes": [],
-  "images": [
-    "img/prodotti/p62-1.svg",
-    "img/prodotti/p62-2.svg"
-  ],
-  "description": "Regala un albero: con 15 € pianti un albero certificato e ricevi un certificato digitale.",
-  "specs": [
-    "Materiale: Carta riciclata con seme incluso",
+    "Materiale: 100% Cotone Organico Canvas 380g, colletto in velluto a coste",
     "Tinture a basso impatto idrico, senza metalli pesanti",
     "Packaging 100% riciclato e compensazione CO₂ con 1 albero piantato",
     "Lavaggio a 30° per una lunga durata"
