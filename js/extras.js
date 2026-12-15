@@ -20,7 +20,7 @@ const setTheme = t => { document.documentElement.dataset.theme = t; localStorage
 document.documentElement.dataset.theme = localStorage.getItem("treewear_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
 // ---------- carrello: spesso acquistati insieme + sconto look ----------
-const PAIR = { Giacche: ["Magliette", "Pantaloni"], Felpe: ["Pantaloni", "Accessori"], Camicie: ["Pantaloni", "Giacche"], Magliette: ["Giacche", "Accessori"], Pantaloni: ["Magliette", "Felpe"], Accessori: ["Magliette", "Felpe"] };
+const PAIR = { Giacche: ["Magliette", "Pantaloni"], Felpe: ["Pantaloni", "Magliette"], Camicie: ["Pantaloni", "Giacche"], Magliette: ["Giacche", "Pantaloni"], Pantaloni: ["Magliette", "Felpe"] };
 function fbt() {
   let box = $("#fbt"); if (!box) { box = document.createElement("div"); box.id = "fbt"; $("#cartFooter").before(box); }
   const inCart = cartItems.map(i => i.productId), want = cartItems.flatMap(i => PAIR[(PRODUCTS.find(p => p.id === i.productId) || {}).category] || []);
@@ -87,7 +87,7 @@ goToGallerySlide = index => {
 };
 
 // ---------- scheda prodotto: preferito, Completa il look, recensioni ----------
-const PC = { Giacche: "Pantaloni", Felpe: "Pantaloni", Camicie: "Pantaloni", Magliette: "Giacche", Pantaloni: "Giacche", Accessori: "Felpe" };
+const PC = { Giacche: "Pantaloni", Felpe: "Pantaloni", Camicie: "Pantaloni", Magliette: "Giacche", Pantaloni: "Giacche" };
 const okSize = p => p.sizes.find(s => !p.outOfStockSizes.includes(s));
 let bdShift = 0;
 function bundle(id) {
@@ -102,8 +102,10 @@ function bundle(id) {
 }
 const baseOpen = openProductModal;
 const baseClose = closeProductModal;
-closeProductModal = () => { zoomOut(); baseClose(); };
-openProductModal = id => { zoomOut(); baseOpen(id); bdShift = 0; let box = $("#pdpReviews");
+// Il browser ricorda lo scorrimento di un elemento nascosto: lo azzeriamo a modale visibile, sia in chiusura sia in apertura
+const resetGallery = () => { const tr = $("#pdpScrollTrack"); if (!tr) return; gAnim++; tr.style.scrollSnapType = "none"; tr.scrollLeft = 0; tr.style.scrollSnapType = ""; };
+closeProductModal = () => { zoomOut(); resetGallery(); baseClose(); };
+openProductModal = id => { zoomOut(); baseOpen(id); resetGallery(); bdShift = 0; let box = $("#pdpReviews");
   if (!box) { const b = document.createElement("div"); b.id = "pdpBundle"; $("#pdpBuyNowBtn").parentElement.after(b);
     box = document.createElement("div"); box.id = "pdpReviews"; $("#pdpSpecsList").after(box);
     const f = document.createElement("button"); f.id = "pdpFav"; f.className = "tw-btn"; f.style.marginTop = "12px"; $("#pdpSpecsList").before(f); }
@@ -134,15 +136,17 @@ function drawReviews(id) {
 
 // ---------- "Trova la tua taglia" ----------
 function sizeFinder() { const m = $("#sizeGuideBackdrop .small-modal"); if (!m) return;
-  m.insertAdjacentHTML("beforeend", `<div class="size-finder"><strong>🔎 Trova la tua taglia</strong><br><input id="sfH" type="number" placeholder="Altezza cm"><input id="sfW" type="number" placeholder="Peso kg"><button type="button" class="tw-btn" id="sfGo">Calcola</button><p id="sfOut"></p></div>`);
-  $("#sfGo").onclick = () => { const h = +$("#sfH").value, w = +$("#sfW").value; if (h < 140 || h > 210 || w < 40 || w > 160) return $("#sfOut").textContent = "Inserisci altezza (140–210 cm) e peso (40–160 kg).";
+  m.insertAdjacentHTML("beforeend", `<div class="size-finder"><div class="sf-title">🔎 Trova la tua taglia</div><p class="sf-sub">Inserisci altezza e peso: ti diciamo quale taglia scegliere.</p>
+    <div class="sf-row"><label>Altezza<span class="sf-in"><input id="sfH" type="number" inputmode="numeric" placeholder="178"><em>cm</em></span></label><label>Peso<span class="sf-in"><input id="sfW" type="number" inputmode="numeric" placeholder="72"><em>kg</em></span></label></div>
+    <button type="button" class="tw-btn sf-go" id="sfGo">Calcola la mia taglia</button><div id="sfOut" aria-live="polite"></div></div>`);
+  $("#sfGo").onclick = () => { const h = +$("#sfH").value, w = +$("#sfW").value; if (h < 140 || h > 210 || w < 40 || w > 160) return $("#sfOut").innerHTML = `<p class="sf-err">Inserisci un'altezza tra 140 e 210 cm e un peso tra 40 e 160 kg.</p>`;
     const sz = recommendSize(h, w), S = ["XS", "S", "M", "L", "XL"];
-    $("#sfOut").innerHTML = `Ti consigliamo la taglia <b>${sz}</b> <small>(indicativo; tra due taglie scegli la più grande)</small> <button type="button" class="tw-btn alt" id="sfSave">Usa come mia taglia</button>`;
+    $("#sfOut").innerHTML = `<div class="sf-result"><div class="sf-badge">${sz}</div><div class="sf-text"><strong>Ti consigliamo la taglia ${sz}</strong><span>È un consiglio indicativo: se sei tra due taglie, scegli la più grande.</span></div></div><button type="button" class="tw-btn alt sf-save" id="sfSave">Usa come mia taglia</button>`;
     $("#sfSave").onclick = () => { updateProfile({ size: sz }); renderPrefChips(getCurrentUser()); showToast(`Taglia ${sz} salvata: sarà preselezionata sui capi ✓`); profileChanged(false); };
     m.querySelectorAll("tbody tr").forEach((r, k) => r.style.background = k === S.indexOf(sz) ? "var(--sage-200)" : ""); }; }
 function sizeHint(id) {
   const p = PRODUCTS.find(x => x.id === id), g = $("#pdpSizeGrid"); let h = $("#pdpSizeHint"); if (!h) { h = document.createElement("div"); h.id = "pdpSizeHint"; h.className = "size-hint"; g.after(h); }
-  const m = getMySize(); h.textContent = !m || p.sizes[0] === "Unica" ? "" : preferredSize(p) ? `★ Abbiamo selezionato la tua taglia salvata (${m})` : p.sizes.includes(m) ? `La tua taglia ${m} è esaurita per questo capo` : `La tua taglia ${m} non è prevista per questo capo`;
+  const m = getMySize(); h.textContent = !m ? "" : preferredSize(p) ? `★ Abbiamo selezionato la tua taglia salvata (${m})` : p.sizes.includes(m) ? `La tua taglia ${m} è esaurita per questo capo` : `La tua taglia ${m} non è prevista per questo capo`;
 }
 
 // ---------- Tutorial guidato: cursore virtuale, clic e digitazione lettera per lettera (solo transform/opacity: niente lag) ----------
@@ -155,69 +159,74 @@ const needModal = async () => { zoomOut(); if ($("#productModalBackdrop").classL
 const needSizeGuide = async () => { await needModal(); if ($("#sizeGuideBackdrop").classList.contains("hidden")) { $("#openSizeGuideBtn").click(); await raf2(); await wait(320); } };
 const needLook = async () => { if (!cartItems.some(i => i.bundle)) { cartItems = []; activePromoCode = ""; addToCart(1, "M", 1, "LT"); addToCart(30, "M", 1, "LT"); } closeProductModal(); closeIf("closeCheckoutModalBtn"); openCartDrawer(); await raf2(); await wait(380); };
 const needCheckout = async () => { await needLook(); if ($("#checkoutModalBackdrop").classList.contains("hidden")) { closeCartDrawer(); $("#proceedCheckoutBtn").click(); await raf2(); await wait(380); } };
+const addLook = () => { addToCart(1, "M", 1, "LT"); addToCart(30, "M", 1, "LT"); };
+const scene = async () => { closeAll(); };   // "home": chiude schede, carrello e finestre aperte
 const clearFilters = () => { const s = $("#searchInput"); s.value = ""; fire(s); resetAllFilters(); };
 const common = (a, b) => { let e = $(a); while (e && !e.contains($(b))) e = e.parentElement; return e; };
 const needAuth = async () => { closeIf("closeCheckoutModalBtn"); closeCartDrawer(); if ($("#authModalBackdrop").classList.contains("hidden")) { $("#openAuthBtn").click(); await raf2(); await wait(320); } };
 const resetForms = () => { const lt = $('.auth-tab[data-auth-tab="login"]'); lt && lt.click(); document.querySelectorAll("#registerForm .size-choice .on").forEach(b => b.classList.remove("on")); const rf = $("#registerForm"); rf && rf.reset(); ["checkoutForm", "loginForm"].forEach(id => { const f = document.getElementById(id); f && f.reset(); }); const t = $("#disableCardTestToggle"); if (t && t.checked) { t.checked = false; fire(t, "change"); } const h = $("#sfH"), w = $("#sfW"); if (h) h.value = ""; if (w) w.value = ""; };
 let theme0 = "light";
 const T = [
- { t: "Benvenuto in TreeWear 🌱", x: "Un tour completo del sito: il cursore proverà al posto tuo ogni funzione, dal catalogo al checkout. Usa i pulsanti oppure le frecce ← → della tastiera. Sito realizzato da Samuele Santini, Emiliano Bolognani e Mattia Maldotti.", pre: () => { closeAll(); clearFilters(); window.scrollTo(0, 0); } },
- { s: "#siteHeader", t: "Header", x: "Il logo (si cambia in img/logo.png), il menu delle sezioni, il contatore degli alberi piantati, l'account e il carrello." },
+ { t: "Benvenuto in TreeWear 🌱", x: "TreeWear è un negozio online di abbigliamento sostenibile e streetwear etico: oltre 50 capi per uomo e donna in cotone biologico, canapa e lana riciclata. Ogni capo pianta un albero e ha il suo passaporto di sostenibilità. Ti mostro come si usa il sito, passo dopo passo (usa i pulsanti o le frecce ← → della tastiera, Esc per uscire).", pre: async () => { await scene("home"); resetAllFilters(); window.scrollTo(0, 0); } },
+ { s: "#siteHeader", t: "Header", x: "In alto trovi il menu delle sezioni, il contatore degli alberi piantati, l'accesso al tuo account e il carrello." },
  { s: "#themeBtn", t: "Tema chiaro e scuro", x: "Un clic e il sito passa alla modalità scura; un secondo clic lo riporta chiaro. La scelta viene ricordata.", pre: () => setTheme(theme0), act: async H => { await H.click($("#themeBtn")); await H.w(1500); await H.click($("#themeBtn")); } },
- { s: ".category-tabs", t: "Sezioni", x: "Magliette, Camicie, Felpe, Giacche, Pantaloni, Accessori. Clicchiamo «Giacche» e poi torniamo a tutte.", pre: () => { setTheme(theme0); setCategoryFilter("Tutte"); }, act: async H => { await H.click($('.category-tabs [data-category="Giacche"]')); await H.w(1300); await H.click($('.category-tabs [data-category="Tutte"]')); } },
+ { s: ".category-tabs", t: "Sezioni", x: "Magliette, Camicie, Felpe, Giacche e Pantaloni. Clicchiamo «Giacche» e poi torniamo a tutte.", pre: () => { setTheme(theme0); setCategoryFilter("Tutte"); }, act: async H => { await H.click($('.category-tabs [data-category="Giacche"]')); await H.w(1300); await H.click($('.category-tabs [data-category="Tutte"]')); } },
  { s: "#searchInput", t: "Ricerca in tempo reale", x: "Scriviamo «canapa» lettera per lettera: la griglia si aggiorna mentre digiti.", pre: () => { setCategoryFilter("Tutte"); clearFilters(); }, act: async H => { await H.type($("#searchInput"), "canapa"); await H.w(1200); } },
  { s: ".filters-bar", t: "Genere, taglia e ordinamento", x: "Filtra per Uomo, Donna o Unisex, scegli la tua taglia e ordina per prezzo. Qui: Unisex, taglia M, prezzo crescente.", pre: clearFilters, act: async H => { await H.choose($("#genderFilter"), /^unisex$/i); await H.choose($("#sizeFilter"), /^\s*M\s*$/); await H.choose($("#sortSelect"), /crescente|prezzo/i); await H.w(800); } },
  { s: ".rng-box", t: "Budget a due maniglie", x: "Trascina le due maniglie per impostare prezzo minimo e massimo: la griglia si aggiorna in tempo reale.", pre: clearFilters, act: async H => { await H.drag($("#priceMin"), 44); await H.drag($("#priceMax"), 114); await H.w(900); } },
  { s: "#priceChips", t: "Scorciatoie di budget", x: "Con un tocco scegli «Fino a 50 €», «50 – 100 €» oppure «Oltre 100 €»; un secondo tocco rimuove il filtro.", pre: clearFilters, act: async H => { await H.click($('#priceChips [data-r="5-50"]')); await H.w(1200); await H.click($('#priceChips [data-r="5-50"]')); } },
  { s: ".sw", t: "Solo disponibili", x: "L'interruttore nasconde i capi senza taglie disponibili.", pre: clearFilters, act: async H => { await H.click($(".sw")); await H.w(1200); await H.click($(".sw")); } },
  { s: "#productsGrid .product-card", t: "Card e preferiti ♥", x: "Ogni card mostra badge eco, valutazione e taglie. Il cuoricino salva il capo nei preferiti (serve l'account).", pre: clearFilters, act: async H => { await H.move($("#productsGrid .product-card .heart")); await H.pulse($("#productsGrid .product-card .heart")); await H.w(900); } },
- { s: "#productsGrid .product-card", to: "#pdpScrollTrack", t: "Scheda prodotto", x: "Cliccando un capo si apre la scheda come su Amazon: galleria scrollabile, descrizione, prezzo e disponibilità.", pre: () => { closeAll(); clearFilters(); }, act: async H => { await H.w(500); await H.click($("#productsGrid .card-media")); await H.w(500); } },
- { s: "#pdpScrollTrack", t: "Galleria fotografica", x: "Scorri le foto con le frecce, la tastiera, il trackpad o il dito: lo scorrimento è fluido.", pre: needModal, act: async H => { await H.click($("#galleryNextBtn")); await H.w(900); await H.click($("#galleryNextBtn")); await H.w(900); } },
+ { s: "#productsGrid .product-card", to: "#pdpScrollTrack", t: "Scheda prodotto", x: "Cliccando un capo si apre la sua scheda: foto, descrizione, prezzo, taglie e disponibilità.", pre: () => { closeAll(); clearFilters(); }, act: async H => { await H.w(500); await H.click($("#productsGrid .card-media")); await H.w(500); } },
+ { s: "#pdpScrollTrack", t: "Galleria fotografica", x: "Scorri le foto con le frecce, la tastiera, il trackpad o il dito.", pre: needModal, act: async H => { await H.click($("#galleryNextBtn")); await H.w(900); await H.click($("#galleryNextBtn")); await H.w(900); } },
  { s: "#pdpScrollTrack", t: "Zoom sulla foto 🔍", x: "Clicca la foto per ingrandirla e muovi il mouse (o il dito) per esplorare tessuto e dettagli. Un secondo clic torna alla vista normale.", pre: async () => { await needModal(); goToGallerySlide(0); await wait(700); }, act: async H => { const img = () => document.querySelectorAll(".pdp-slide img")[0]; await H.click(img()); await H.w(500); await H.pan([[.3, .3], [.72, .38], [.58, .78]]); await H.w(500); await H.click(img()); await H.w(500); } },
  { s: "#pdpThumbs", t: "Miniature", x: "Le miniature saltano direttamente alla vista scelta.", pre: needModal, act: async H => { await H.click($("#pdpThumbs .pdp-thumb-btn:nth-child(3)")); await H.w(800); await H.click($("#pdpThumbs .pdp-thumb-btn:nth-child(1)")); } },
  { s: "#pdpSizeGrid", t: "Scelta della taglia", x: "Le taglie esaurite sono barrate. Se hai salvato la tua taglia nel profilo (o con «Trova la tua taglia») è già selezionata.", pre: needModal, act: async H => { await H.click($("#pdpSizeGrid button:not([disabled])")); await H.w(600); } },
  { s: "#openSizeGuideBtn", t: "Guida alle taglie", x: "Il pulsante apre la tabella taglie con misure in centimetri.", pre: async () => { closeIf("closeSizeGuideBtn"); await needModal(); }, act: async H => { await H.click($("#openSizeGuideBtn")); await H.w(700); } },
- { s: ".size-finder", t: "Trova la tua taglia", x: "Inserisci altezza e peso: il sito consiglia da solo XS, S, M, L o XL e evidenzia la riga giusta.", pre: needSizeGuide, act: async H => { const h = $("#sfH"), w = $("#sfW"); h.value = w.value = ""; $("#sfOut").textContent = ""; await H.type(h, "178"); await H.type(w, "72"); await H.click($("#sfGo")); await H.w(1200); } },
+ { s: ".size-finder", t: "Trova la tua taglia", x: "Inserisci altezza e peso: il sito consiglia da solo XS, S, M, L o XL e evidenzia la riga giusta.", pre: needSizeGuide, act: async H => { const h = $("#sfH"), w = $("#sfW"); h.value = w.value = ""; $("#sfOut").innerHTML = ""; await H.type(h, "178"); await H.type(w, "72"); await H.click($("#sfGo")); await H.w(1200); } },
  { s: "#pdpEcoPassport", t: "Passaporto di sostenibilità", x: "Materiali, acqua risparmiata e CO₂ evitata per ogni capo.", pre: async () => { closeIf("closeSizeGuideBtn"); await needModal(); } },
- { s: "#pdpReviews", t: "Recensioni", x: "Chi ha un account lascia da 1 a 5 stelle e un commento: restano salvati nel browser.", pre: async () => { closeIf("closeSizeGuideBtn"); await needModal(); } },
+ { s: "#pdpReviews", t: "Recensioni", x: "Sotto ogni capo trovi le recensioni di chi lo ha acquistato. Con un account puoi lasciare la tua, da 1 a 5 stelle e con un commento.", pre: async () => { closeIf("closeSizeGuideBtn"); await needModal(); } },
  { s: "#pdpBundle", t: "Completa il look 🎁", x: "Abbina un secondo capo con −15% sulla coppia: scegli le taglie e usa «Cambia capo» per variare l'abbinamento.", pre: async () => { closeIf("closeSizeGuideBtn"); await needModal(); }, act: async H => { await H.click($("#bdSwap")); await H.w(900); } },
  { s: "#bdAdd", to: "#cartDrawer", t: "Aggiungi il look", x: "Un clic e i due capi finiscono nel carrello con lo sconto già applicato.", pre: needModal, act: async H => { await H.w(600); await H.click($("#bdAdd")); await H.w(500); } },
- { s: "#cartDrawer", t: "Carrello persistente", x: "Si apre il pannello laterale e resta salvato anche ricaricando la pagina.", pre: needLook },
+ { s: "#cartDrawer", t: "Il tuo carrello", x: "Il carrello si apre in un pannello laterale: qui trovi i capi scelti e li ritrovi anche se chiudi o ricarichi la pagina.", pre: needLook },
  { s: "#shippingMeterText", t: "Spedizione gratuita", x: "La barra mostra quanto manca ai 50 € per spedire gratis.", pre: needLook },
  { s: ".cart-item", t: "Quantità e look", x: "Aumenta, diminuisci o rimuovi gli articoli. I capi del look mostrano l'etichetta dello sconto.", pre: needLook, act: async H => { await H.click($(".cart-qty-pill button:last-child")); await H.w(800); } },
  { s: "#fbt", t: "Spesso acquistati insieme", x: "In base ai capi scelti il carrello suggerisce abbinamenti da aggiungere con un tocco.", pre: needLook, act: async H => { const b = $("#fbt [data-add]"); if (b) { await H.move(b); await H.pulse(b); } await H.w(700); } },
  { s: "#promoCodeInput", t: "Codice sconto", x: "Al primo acquisto il sito suggerisce BENVENUTO10 (−10%): lo scriviamo e lo applichiamo.", pre: async () => { await needLook(); activePromoCode = ""; saveCartState(); renderCart(); $("#promoCodeInput").value = ""; $("#promoFeedback").textContent = ""; }, act: async H => { await H.type($("#promoCodeInput"), "BENVENUTO10"); await H.click($("#applyPromoBtn")); await H.w(1000); } },
  { s: "#cartFooter", t: "Riepilogo ordine", x: "Subtotale, sconto look, sconto codice, spedizione, alberi piantati e totale finale, calcolati in automatico.", pre: needLook },
+ { s: "#openCartBtn", t: "Il carrello non si perde", x: "Se chiudi o ricarichi la pagina il carrello resta com'era. Lo proviamo: lo svuotiamo e lo ripristiniamo.", pre: async () => { if (!cartItems.length) addLook(); closeAll(); },
+   act: async H => { await H.w(700); cartItems = []; renderCart(); await H.w(1100); cartItems = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]"); renderCart(); showToast("💾 Carrello ripristinato: i tuoi capi sono ancora lì"); await H.w(1300); } },
  { s: "#proceedCheckoutBtn", to: "#checkoutForm", t: "Vai al checkout", x: "Dal carrello si passa al pagamento con un clic.", pre: needLook, act: async H => { await H.w(600); await H.click($("#proceedCheckoutBtn")); await H.w(500); } },
- { s: () => common("#chkFullName", "#chkCap"), t: "Checkout: dati di spedizione", x: "Nome, email, indirizzo, città e CAP, con validazione dei campi: qui il tutorial li compila al posto tuo.", pre: async () => { await needCheckout(); $("#checkoutForm").reset(); }, act: async H => { for (const [id, v] of [["chkFullName", "Giulia Bianchi"], ["chkEmail", "giulia@esempio.it"], ["chkAddress", "Via delle Querce 14"], ["chkCity", "Trento"], ["chkCap", "38122"]]) await H.type($("#" + id), v, .7); await H.w(600); } },
- { s: () => common("#chkCardHolder", "#chkCardCvv"), t: "Checkout: carta di credito", x: "Intestatario, numero, scadenza e CVV: la carta è obbligatoria per completare l'ordine (qui i dati sono di prova).", pre: async () => { await needCheckout(); const t = $("#disableCardTestToggle"); if (t && t.checked) { t.checked = false; fire(t, "change"); } }, act: async H => { for (const [id, v] of [["chkCardHolder", "GIULIA BIANCHI"], ["chkCardNumber", "4242 4242 4242 4242"], ["chkCardExpiry", "12/28"], ["chkCardCvv", "123"]]) await H.type($("#" + id), v, .7); await H.w(700); } },
- { s: ".test-mode-box", t: "Modalità test", x: "Durante i test puoi disattivare l'obbligo della carta con questo interruttore.", pre: needCheckout, act: async H => { const t = $(".test-mode-box .toggle-switch"); await H.click(t); await H.w(1300); await H.click(t); await H.w(400); } },
+ { s: () => common("#chkFullName", "#chkCap"), t: "Checkout: dati di spedizione", x: "Nome, email, indirizzo, città e CAP: il sito controlla che i dati siano corretti prima di inviare l'ordine. Qui il tutorial li compila al posto tuo.", pre: async () => { await needCheckout(); $("#checkoutForm").reset(); }, act: async H => { for (const [id, v] of [["chkFullName", "Giulio Briani"], ["chkEmail", "giulio.briani@esempio.it"], ["chkAddress", "Via dei Rettiliani 14"], ["chkCity", "Trento"], ["chkCap", "38122"]]) await H.type($("#" + id), v, .7); await H.w(600); } },
+ { s: () => common("#chkCardHolder", "#chkCardCvv"), t: "Checkout: carta di credito", x: "Intestatario, numero, scadenza e CVV: la carta serve per completare l'ordine. L'acquisto è una simulazione e non viene addebitato nulla.", pre: async () => { await needCheckout(); const t = $("#disableCardTestToggle"); if (t && t.checked) { t.checked = false; fire(t, "change"); } }, act: async H => { for (const [id, v] of [["chkCardHolder", "GIULIO BRIANI"], ["chkCardNumber", "6769 6769 6769 6769"], ["chkCardExpiry", "12/28"], ["chkCardCvv", "123"]]) await H.type($("#" + id), v, .7); await H.w(700); } },
+ { s: ".test-mode-box", t: "Modalità test", x: "Vuoi solo provare il sito? Con la modalità test la carta diventa facoltativa: puoi completare l'ordine anche senza compilarla.", pre: needCheckout, act: async H => { const t = $(".test-mode-box .toggle-switch"); await H.click(t); await H.w(1300); await H.click(t); await H.w(400); } },
  { s: "#openAuthBtn", t: "Account", x: "Login e registrazione con nome utente e password. Da loggato salvi i preferiti, scrivi recensioni e il sito riconosce il primo acquisto.", pre: closeAll, act: async H => { await H.click($("#openAuthBtn")); await H.w(800); } },
- { s: "#loginForm", t: "Accedi o registrati", x: "Il tutorial scrive nome utente e password: le password restano nascoste.", pre: async () => { await needAuth(); $('.auth-tab[data-auth-tab="login"]').click(); $("#loginForm").reset(); }, act: async H => { await H.type($("#loginUsername"), "mario_rossi"); await H.type($("#loginPassword"), "tutorial"); await H.w(800); } },
+ { s: "#loginForm", t: "Accedi o registrati", x: "Inserisci nome utente e password per entrare: qui il tutorial scrive al posto tuo e la password resta nascosta.", pre: async () => { await needAuth(); $('.auth-tab[data-auth-tab="login"]').click(); $("#loginForm").reset(); }, act: async H => { await H.type($("#loginUsername"), "mario_rossi"); await H.type($("#loginPassword"), "tutorial"); await H.w(800); } },
  { s: "#registerForm", t: "Registrazione con la tua taglia", x: "Registrandoti scegli la taglia abituale e la sezione che ti interessa: da quel momento la tua taglia è preselezionata su ogni capo, nelle card e nel carrello.", pre: async () => { await needAuth(); $('.auth-tab[data-auth-tab="register"]').click(); $("#registerForm").reset(); document.querySelectorAll("#registerForm .size-choice .on").forEach(b => b.classList.remove("on")); }, act: async H => { await H.type($("#regUsername"), "mario_rossi"); await H.type($("#regPassword"), "tutorial", .8); await H.click($('#regSizeChoice [data-size="M"]')); await H.click($('#regPrefChoice [data-pref="Uomo"]')); await H.w(900); } },
- { t: "Buono shopping! 🌳", pre: () => { closeAll(); resetForms(); }, x: "Ogni capo pianta un albero. Sito creato da Samuele Santini, Emiliano Bolognani e Mattia Maldotti." }
+ { t: "Buono shopping! 🌳", pre: () => { closeAll(); resetForms(); }, x: "Ogni capo pianta un albero. Buono shopping! Sito creato da Samuele Santini, Emiliano Bolognani e Mattia Maldotti." }
 ];
 async function tour() {
   if ($("#tw-tip")) return;
-  const root = document.documentElement, snap = { cart: JSON.stringify(cartItems), promo: activePromoCode, theme: root.dataset.theme }; theme0 = snap.theme;
+  const root = document.documentElement, snap = { cart: JSON.stringify(cartItems), promo: activePromoCode, theme: root.dataset.theme, session: localStorage.getItem(AUTH_SESSION_KEY) }; theme0 = snap.theme;
+  if (snap.session) { localStorage.removeItem(AUTH_SESSION_KEY); updateAuthUI(); }
   const mk = (t, id, h) => Object.assign(document.createElement(t), { id, innerHTML: h || "" });
   const shield = mk("div", "tw-shield"), spot = mk("div", "tw-spot"), tip = mk("div", "tw-tip", '<div id="tw-in" class="out"></div>'),
     cur = mk("div", "tw-cursor", '<svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z" fill="#fff" stroke="#132a1e" stroke-width="1.6" stroke-linejoin="round"/></svg>');
   tip.style.visibility = "hidden"; document.body.append(shield, spot, tip, cur); root.classList.add("tw-touring");
   const inn = $("#tw-in"), EASE = "cubic-bezier(.22,1,.36,1)"; let i = 0, closed = false, first = true, last = null, token = 0, cx = innerWidth * .62, cy = innerHeight * .78;
   const settle = async el => { let prev = "", n = 0; const t0 = performance.now(); while (performance.now() - t0 < 1100) { await raf(); const r = el.getBoundingClientRect(), k = [r.left, r.top, r.width, r.height].map(Math.round).join(); if (k === prev) { if (++n >= 3) break; } else { n = 0; prev = k; } } };
-  const end = () => { if (closed) return; closed = true; removeEventListener("keydown", kd, true); [spot, tip, shield, cur].forEach(e => e.remove()); document.querySelectorAll(".tw-ripple,.tw-key").forEach(e => e.remove()); closeAll(); resetForms(); setTheme(snap.theme);
+  const end = () => { if (closed) return; closed = true; removeEventListener("keydown", kd, true); [spot, tip, shield, cur].forEach(e => e.remove()); document.querySelectorAll(".tw-ripple,.tw-key").forEach(e => e.remove()); closeAll(); resetForms(); setTheme(snap.theme); if (snap.session) { localStorage.setItem(AUTH_SESSION_KEY, snap.session); updateAuthUI(); favUI(); }
     cartItems = JSON.parse(snap.cart); activePromoCode = snap.promo; saveCartState(); renderCart(); clearFilters(); root.classList.remove("tw-touring"); window.scrollTo({ top: 0, behavior: "smooth" }); };
   // --- cursore virtuale ---
   const helpers = my => {
     const ok = () => { if (closed || token !== my) throw ABORT; };
     const w = async ms => { await wait(ms); ok(); };
-    const ctr = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    const ctr = el => { const r = el && el.getBoundingClientRect(); if (!r || (!r.width && !r.height)) throw ABORT; return [r.left + r.width / 2, r.top + r.height / 2]; };
     const setPos = (x, y) => { cur.style.transform = `translate(${x}px,${y}px)`; cx = x; cy = y; };
     const glide = async (x, y) => { ok(); cur.style.opacity = 1; const d = Math.max(380, Math.min(950, Math.hypot(x - cx, y - cy) * .9));
       const a = cur.animate([{ transform: `translate(${cx}px,${cy}px)` }, { transform: `translate(${x}px,${y}px)` }], { duration: d, easing: EASE, fill: "forwards" });
       try { await a.finished; } catch {} setPos(x, y); a.cancel(); ok(); };
-    const reach = async el => { ok(); const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 20) { el.scrollIntoView({ block: "center", behavior: "smooth" }); await settle(el); ok(); } };
+    const reach = async el => { ok(); const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 20) { el.scrollIntoView({ block: "center", behavior: "smooth" }); await settle(el); ok(); refit(); } };
     const ripple = (x, y) => { const d = mk("div", ""); d.className = "tw-ripple"; d.style.cssText = `left:${x - 20}px;top:${y - 20}px`; document.body.append(d); d.animate([{ transform: "scale(.2)", opacity: .6 }, { transform: "scale(1.8)", opacity: 0 }], { duration: 520, easing: "ease-out" }).finished.then(() => d.remove(), () => d.remove()); };
     const press = () => cur.firstElementChild.animate([{ transform: "scale(1)" }, { transform: "scale(.76)" }, { transform: "scale(1)" }], { duration: 240 });
     const keycap = ch => { const k = mk("div", ""); k.className = "tw-key"; k.textContent = ch; k.style.cssText = `left:${cx + 18}px;top:${cy + 22}px`; document.body.append(k); k.animate([{ transform: "scale(.5) translateY(6px)", opacity: 0 }, { transform: "scale(1)", opacity: 1, offset: .25 }, { transform: "scale(1) translateY(-4px)", opacity: 0 }], { duration: 520, easing: "ease-out" }).finished.then(() => k.remove(), () => k.remove()); };
@@ -241,6 +250,25 @@ async function tour() {
     if (last && Math.abs(last.l - nw.l) + Math.abs(last.t - nw.t) + Math.abs(last.w - nw.w) + Math.abs(last.h - nw.h) < 3) return;
     Object.assign(spot.style, { left: nw.l + "px", top: nw.t + "px", width: nw.w + "px", height: nw.h + "px", opacity: 1 });
     if (last && animate) spot.animate([{ transform: `translate(${last.l - nw.l}px,${last.t - nw.t}px) scale(${last.w / nw.w},${last.h / nw.h})` }, { transform: "none" }], { duration: 620, easing: EASE }); last = nw; };
+  // scelta della posizione: la card non deve mai coprire ciò che viene mostrato
+  const choose = (r, tw, th) => { const W = innerWidth, Hh = innerHeight, cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    if (!r) return [(W - tw) / 2, Math.max(12, Hh / 2 - th / 2), tw];
+    const v = { l: Math.max(0, r.left), t: Math.max(0, r.top), r: Math.min(W, r.right), b: Math.min(Hh, r.bottom) }, X0 = cl(r.left, 12, W - tw - 12), Y0 = cl(r.top, 12, Hh - th - 12);
+    const cand = [[X0, r.bottom + 20, tw, th], [X0, r.top - th - 20, tw, th], [r.right + 20, Y0, tw, th], [r.left - tw - 20, Y0, tw, th], [W - tw - 16, Hh - th - 16, tw, th], [16, Hh - th - 16, tw, th], [W - tw - 16, 16, tw, th], [16, 16, tw, th], [(W - tw) / 2, Hh - th - 16, tw, th], [(W - tw) / 2, 16, tw, th]];
+    // accanto a bersagli alti la card si restringe fino a stare nello spazio libero
+    const sr = W - r.right - 36, sl = r.left - 36;
+    for (const [free, left] of [[sr, false], [sl, true]]) if (free >= 250 && free < tw) { const w2 = free, h2 = th * Math.pow(tw / w2, .9); cand.push([left ? r.left - 20 - w2 : r.right + 20, cl(r.top, 12, Hh - h2 - 12), w2, h2]); }
+    let best = null;
+    for (const [L, T, w, h] of cand) { if (L < 8 || T < 8 || L + w > W - 8 || T + h > Hh - 8) continue;
+      const ov = Math.max(0, Math.min(L + w, v.r) - Math.max(L, v.l)) * Math.max(0, Math.min(T + h, v.b) - Math.max(T, v.t)), d = Math.hypot(L + w / 2 - (v.l + v.r) / 2, T + h / 2 - (v.t + v.b) / 2), sc = ov * 10 + d * .01;
+      if (!best || sc < best[0]) best = [sc, L, T, w]; }
+    return best ? [best[1], best[2], best[3]] : [X0, cl(Hh - th - 16, 8, Hh), tw]; };
+  const layoutTip = (el, o, oh) => { const W = innerWidth, tw = Math.min((T[i] && T[i].w) || 390, W - 24); tip.style.width = tw + "px"; let th = tip.offsetHeight; const [L, T0, w] = choose(el ? el.getBoundingClientRect() : null, tw, th); let Tp = T0;
+    if (w !== tw) { tip.style.width = w + "px"; th = tip.offsetHeight; Tp = Math.max(8, Math.min(T0, innerHeight - th - 8)); }
+    tip.style.left = L + "px"; tip.style.top = Tp + "px";
+    if (first) { tip.style.visibility = ""; tip.animate([{ opacity: 0, transform: "translateY(14px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: EASE }); first = false; }
+    else if (Math.abs(o.left - L) + Math.abs(o.top - Tp) + Math.abs(oh - th) > 3) tip.animate([{ transform: `translate(${o.left - L}px,${o.top - Tp}px)`, height: oh + "px" }, { transform: "none", height: th + "px" }], { duration: 560, easing: EASE }); };
+  const refit = () => { if (closed || first) return; const st = T[i]; let el = typeof st.s === "function" ? st.s() : st.s && $(st.s); if (hiddenEl(el)) el = null; layoutTip(el, tip.getBoundingClientRect(), tip.offsetHeight); if (el) placeSpot(el, true); };
   const show = async n => { if (closed) return; const my = ++token; i = n; const st = T[i], H = helpers(my); inn.classList.add("out"); cur.getAnimations().forEach(a => a.cancel()); cur.style.opacity = 0;
     try { if (st.pre) await st.pre(); } catch (e) { if (e !== ABORT) console.warn("tutorial:", e); }
     if (closed || token !== my) return; await raf2(); if (closed || token !== my) return;
@@ -248,14 +276,8 @@ async function tour() {
     if (el) { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .1 || r.bottom > innerHeight * .9) el.scrollIntoView({ block: "center", behavior: "smooth" }); await settle(el); }
     if (closed || token !== my) return;
     const o = tip.getBoundingClientRect(), oh = tip.offsetHeight;
-    inn.innerHTML = `<div id="tw-bar"><i style="width:${(i + 1) / T.length * 100}%"></i></div><div id="tw-step">Passo ${i + 1} di ${T.length}</div><h4>${st.t}</h4><p>${st.x}</p><div class="row"><button class="tw-btn ghost" id="twSkip">Salta</button><span>${i ? '<button class="tw-btn ghost" id="twPrev">‹ Indietro</button> ' : ""}<button class="tw-btn" id="twNext">${i === T.length - 1 ? "Fine" : "Avanti ›"}</button></span></div>`;
-    const W = innerWidth, Hh = innerHeight, tw = Math.min(390, W - 24); tip.style.width = tw + "px"; const th = tip.offsetHeight, r = el ? el.getBoundingClientRect() : null; let L, Tp;
-    if (r) { Tp = r.bottom + 20 + th < Hh ? r.bottom + 20 : r.top - th - 20 > 0 ? r.top - th - 20 : Hh - th - 16; L = Math.max(12, Math.min(r.left, W - tw - 12));
-      if (Tp < r.bottom && Tp + th > r.top) { const side = r.right + 20 + tw < W ? r.right + 20 : r.left - 20 - tw > 0 ? r.left - 20 - tw : null; if (side !== null) { L = side; Tp = Math.max(12, Math.min(r.top, Hh - th - 12)); } } }
-    else { Tp = Math.max(12, Hh / 2 - th / 2); L = (W - tw) / 2; }
-    tip.style.left = L + "px"; tip.style.top = Tp + "px";
-    if (first) { tip.style.visibility = ""; tip.animate([{ opacity: 0, transform: "translateY(14px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: EASE }); first = false; }
-    else tip.animate([{ transform: `translate(${o.left - L}px,${o.top - Tp}px)`, height: oh + "px" }, { transform: "none", height: th + "px" }], { duration: 620, easing: EASE });
+    inn.innerHTML = `<div id="tw-bar"><i style="width:${(i + 1) / T.length * 100}%"></i></div><div id="tw-step">Passo ${i + 1} di ${T.length}</div><h4>${st.t}</h4><p>${st.x}</p>${st.html || ""}<div class="row"><button class="tw-btn ghost" id="twSkip">Salta</button><span>${i ? '<button class="tw-btn ghost" id="twPrev">‹ Indietro</button> ' : ""}<button class="tw-btn" id="twNext">${i === T.length - 1 ? "Fine" : "Avanti ›"}</button></span></div>`;
+    layoutTip(el, o, oh);
     if (el) placeSpot(el, true); else { spot.style.opacity = 0; last = null; }
     inn.classList.remove("out");
     $("#twNext").onclick = () => i === T.length - 1 ? end() : show(i + 1); $("#twSkip").onclick = end; if ($("#twPrev")) $("#twPrev").onclick = () => show(i - 1);

@@ -6,7 +6,7 @@ Progetto sviluppato dall'agenzia **EcoDev Studio** (Classe 5ª Informatica) per 
 - **HTML5 Semantico**
 - **CSS3 Modulare** (`style.css`, `cart.css`, `modal.css`) con CSS Grid, Flexbox, Custom Properties e animazioni fluid.
 - **JavaScript Vanilla (ES6+)** senza framework esterni, suddiviso in moduli:
-  - `products-data.js`: catalogo dinamico di 33 capi sostenibili
+  - `products-data.js`: catalogo dinamico di 54 capi sostenibili
   - `catalog.js`: rendering griglia, filtri combinati (sezione, genere, taglia, ricerca) e ordinamento
   - `modal.js`: scheda dettaglio prodotto stile Amazon con galleria scrollabile e scelta taglie
   - `auth.js`: registrazione e login utenti con storico ordini su `localStorage`
@@ -24,7 +24,7 @@ Progetto sviluppato dall'agenzia **EcoDev Studio** (Classe 5ª Informatica) per 
 2. Aprire `index.html` con un browser moderno oppure tramite estensione **Live Server** di VS Code.
 
 ## Struttura cartelle
-`css/` (style, cart, modal, extras) · `js/` (products-data, auth, cart, modal, catalog, checkout, extras) · `docs/verbali/` · `img/` (`logo.png`, prodotti, `modelli/`)
+`css/` (style, cart, modal, extras) · `js/` (products-data, auth, cart, modal, catalog, checkout, extras) · `docs/` (verbali) · `img/` (`logo.png`, prodotti, `modelli/`)
 
 ## Novità
 - **Preferiti** (cuoricino, per utente loggato, `localStorage`), **recensioni 1-5 stelle** nella scheda prodotto, **slider budget 20–150 €** e filtro **solo disponibili**, **"Trova la tua taglia"** (altezza + peso) nella guida taglie.
@@ -34,8 +34,10 @@ Progetto sviluppato dall'agenzia **EcoDev Studio** (Classe 5ª Informatica) per 
 ## Git workflow (GitHub Flow)
 Un ramo per ogni feature (`feat/...`, `fix/...`), nessun push su `main`, Pull Request con almeno 1 approvazione. Prima della PR: `git fetch origin && git rebase origin/main` per una storia lineare, poi `git push --force-with-lease`.
 
-## Autori
-Samuele Santini, Emiliano Bolognani, Mattia Maldotti
+## Autori (EcoDev Studio)
+- **Samuele Santini** — JavaScript
+- **Emiliano Bolognani** — README, `index.html` e CSS
+- **Mattia Maldotti** — tutto il resto
 
 ## Test e tema
 - Test automatici del carrello: `node tests/run-node.js` oppure apri `tests/cart.test.html` nel browser.
@@ -45,3 +47,12 @@ Samuele Santini, Emiliano Bolognani, Mattia Maldotti
 ## Immagini
 - `img/modelli/m1…m8.jpg`: foto modello originali (Gemini). `img/prodotti/pN-1..3.jpg`: tagli e colorazioni derivati da quelle foto (full, busto, dettaglio). Per usare foto nuove basta sostituire il file mantenendo il nome.
 - Le foto reali non fanno più parte del sito.
+
+- **Zoom foto** nella scheda prodotto: clic per ingrandire, muovi il mouse (o il dito) per esplorare il tessuto.
+
+## Profilo, recensioni e catalogo (ultimi aggiornamenti)
+- **Taglia salvata:** in registrazione (o dal profilo, o da «Trova la tua taglia → Usa come mia taglia») si sceglie la taglia abituale e la sezione preferita (Tutto / Uomo / Donna). La taglia viene preselezionata nelle card, nella scheda prodotto, nel bundle e nei suggerimenti del carrello; senza account resta salvata nel browser.
+- **Recensioni verificate:** il numero mostrato nella card coincide con quello della scheda prodotto, con recensioni di esempio coerenti col voto medio; gli utenti loggati possono aggiungere la propria.
+- **54 capi** uomo e donna, tutti con foto del modello (`img/modelli/`; colorazioni derivate in `img/prodotti/`).
+- **Budget** da 5 € a 150 € (slider a due maniglie).
+- **Test:** `node tests/run-node.js` (carrello, sconti, bundle, taglia salvata, integrità del catalogo).

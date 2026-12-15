@@ -4,17 +4,22 @@
 function updateCheckoutPaymentVisibility() {
   const totals = calculateCartTotals();
   const testToggle = document.getElementById("disableCardTestToggle");
-  const isCardBypassed = (testToggle && testToggle.checked) || totals.total === 0;
+  const testOn = !!(testToggle && testToggle.checked);
+  const isFree = totals.total === 0;               // ordine a 0 €: nessun pagamento da inserire
+  const optional = testOn && !isFree;              // modalità test: carta facoltativa, ordine registrato come pagato con carta
 
   const cardSection = document.getElementById("creditCardSection");
-  const disabledNotice = document.getElementById("cardDisabledNotice");
-  const cardInputs = cardSection.querySelectorAll("input");
+  cardSection.classList.toggle("hidden", isFree);
+  cardSection.classList.toggle("card-optional", optional);
+  document.getElementById("cardDisabledNotice").classList.toggle("hidden", !isFree);
+  const testNote = document.getElementById("cardTestNote");
+  if (testNote) testNote.classList.toggle("hidden", !optional);
+  const title = document.getElementById("cardBoxTitle");
+  if (title) title.textContent = optional ? "💳 Carta di Credito / Debito (Facoltativa in modalità test)" : "💳 Carta di Credito / Debito (Richiesta)";
 
-  cardSection.classList.toggle("hidden", isCardBypassed);
-  disabledNotice.classList.toggle("hidden", !isCardBypassed);
-
-  cardInputs.forEach(inp => {
-    inp.required = !isCardBypassed;
+  cardSection.querySelectorAll("input").forEach(inp => { inp.required = !(testOn || isFree); });
+  cardSection.querySelectorAll("label").forEach(l => {
+    l.textContent = l.textContent.replace(/ \*$| \(facoltativo\)$/, "") + (optional ? " (facoltativo)" : " *");
   });
 }
 
@@ -146,19 +151,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const totals = calculateCartTotals();
-    const isCardBypassed = document.getElementById("disableCardTestToggle").checked || totals.total === 0;
+    const testOn = document.getElementById("disableCardTestToggle").checked;
+    const isFree = totals.total === 0;
+    const cardOptional = testOn || isFree;
+    const cardDigits = document.getElementById("chkCardNumber").value.replace(/\s/g, "");
 
-    if (!isCardBypassed) {
+    if (!cardOptional) {
       const holder = document.getElementById("chkCardHolder").value.trim();
-      const cardDigits = document.getElementById("chkCardNumber").value.replace(/\s/g, "");
       const expiry = document.getElementById("chkCardExpiry").value.trim();
       const cvv = document.getElementById("chkCardCvv").value.trim();
 
       if (!holder || cardDigits.length < 13 || !/^\d{2}\/\d{2}$/.test(expiry) || !/^\d{3,4}$/.test(cvv)) {
-        errEl.textContent = "Inserisci dati carta validi (o attiva il pulsante Modalità Test in alto).";
+        errEl.textContent = "Inserisci i dati della carta (oppure attiva la Modalità Test: la carta diventa facoltativa).";
         return;
       }
     }
+
+    // Metodo di pagamento mostrato in ricevuta: in modalità test l'ordine passa come pagato con carta
+    const payment = isFree ? "Ordine gratuito (nessun pagamento)"
+      : cardDigits.length >= 4 ? `Carta di credito •••• ${cardDigits.slice(-4)}${testOn ? " (modalità test)" : ""}`
+      : testOn ? "Carta di credito (modalità test)" : "Carta di credito";
 
     // Genera ricevuta ordine
     const orderId = "TW-" + Math.floor(100000 + Math.random() * 900000);
@@ -169,7 +181,8 @@ document.addEventListener("DOMContentLoaded", () => {
       date: orderDate,
       itemsCount: totals.totalCount,
       total: totals.total,
-      promo: totals.promoCode
+      promo: totals.promoCode,
+      payment
     });
 
     // Aggiorna contatore alberi nell'header
@@ -184,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div><strong>Cliente:</strong> ${fullName} (${email})</div>
       <div><strong>Consegna:</strong> ${address}, ${cap} ${city}</div>
       <div><strong>Codice Promo Applicato:</strong> ${totals.promoCode || "Nessuno"}</div>
-      <div><strong>Metodo Pagamento:</strong> ${isCardBypassed ? "Bypass Test / Sconto 100%" : "Carta di Credito"}</div>
+      <div><strong>Metodo Pagamento:</strong> ${payment}</div>
       <div><strong>Totale Pagato:</strong> ${formatEuro(totals.total)}</div>
       <div><strong>Impatto Ambientale:</strong> 🌱 +${totals.treesPlanted} alberi piantati a tuo nome</div>
     `;
