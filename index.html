@@ -40,7 +40,6 @@
         <button class="nav-link" data-nav-cat="Felpe">Felpe</button>
         <button class="nav-link" data-nav-cat="Giacche">Giacche</button>
         <button class="nav-link" data-nav-cat="Pantaloni">Pantaloni</button>
-        <button class="nav-link" data-nav-cat="Accessori">Accessori</button>
       </nav>
 
       <!-- Header Actions -->
@@ -157,7 +156,6 @@
         <button class="cat-pill" data-category="Felpe">🧥 Felpe</button>
         <button class="cat-pill" data-category="Giacche">🥾 Giacche</button>
         <button class="cat-pill" data-category="Pantaloni">👖 Pantaloni</button>
-        <button class="cat-pill" data-category="Accessori">🎒 Accessori</button>
       </div>
 
       <!-- Secondary Filters Row: Search, Gender, Size, Sort -->
@@ -300,7 +298,7 @@
             </div>
             <button class="gallery-nav next" id="galleryNextBtn" aria-label="Immagine successiva">&#10095;</button>
             <div class="pdp-dots" id="pdpDots"></div>
-            <span class="pdp-zoom-hint">🔍 Scorri o clicca sulle miniature per cambiare vista</span>
+            <span class="pdp-zoom-hint">🔍 Clicca la foto per zoomare · scorri o usa le miniature</span>
           </div>
         </div>
 
@@ -437,6 +435,18 @@
             <label for="regPasswordConfirm">Conferma Password</label>
             <input type="password" id="regPasswordConfirm" required minlength="4" placeholder="Ripeti password" />
           </div>
+          <div class="form-field">
+            <label>La tua taglia abituale <small>(opzionale)</small></label>
+            <div class="size-choice" id="regSizeChoice"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
+          </div>
+          <div class="form-field">
+            <label>Cosa ti interessa?</label>
+            <div class="size-choice" id="regPrefChoice"><button type="button" data-pref="Tutto">Tutto</button><button type="button" data-pref="Uomo">Uomo</button><button type="button" data-pref="Donna">Donna</button></div>
+          </div>
+          <div class="form-field">
+            <label>Altezza e peso <small>(per consigliarti la taglia, opzionale)</small></label>
+            <div class="reg-hw"><input type="number" id="regHeight" min="140" max="210" placeholder="Altezza cm" /><input type="number" id="regWeight" min="40" max="160" placeholder="Peso kg" /></div>
+          </div>
           <div class="form-error" id="registerError"></div>
           <button type="submit" class="btn btn-primary full-width">Crea Account &amp; Ottieni BENVENUTO10</button>
         </form>
@@ -450,6 +460,14 @@
             <h3 id="profileUsernameDisplay">Utente</h3>
             <span class="profile-status-badge" id="profileOrderStatusBadge">Primo acquisto disponibile (10% OFF)</span>
           </div>
+        </div>
+        <div class="profile-prefs">
+          <h4>Le tue preferenze</h4>
+          <p class="modal-sub">La tua taglia viene preselezionata su ogni capo, nelle card e nel carrello.</p>
+          <div class="pf-label">Taglia abituale</div>
+          <div class="size-choice" id="profileSizeChoice"><button type="button" data-size="XS">XS</button><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div>
+          <div class="pf-label">Mi interessa</div>
+          <div class="size-choice" id="profilePrefChoice"><button type="button" data-pref="Tutto">Tutto</button><button type="button" data-pref="Uomo">Uomo</button><button type="button" data-pref="Donna">Donna</button></div>
         </div>
         <div class="profile-orders-box">
           <h4>I tuoi Ordini Recenti</h4>
@@ -550,7 +568,7 @@
               <input type="checkbox" id="disableCardTestToggle" />
               <span class="slider"></span>
             </label>
-            <span class="test-label">🧪 Modalità Test: Disattiva Carta di Credito</span>
+            <span class="test-label">🧪 Modalità Test: carta di credito facoltativa</span>
           </div>
         </div>
 
@@ -560,17 +578,17 @@
             <div class="form-row-2">
               <div class="form-field">
                 <label for="chkFullName">Nome e Cognome *</label>
-                <input type="text" id="chkFullName" required placeholder="Giulia Bianchi" />
+                <input type="text" id="chkFullName" required placeholder="Giulio Briani" />
               </div>
               <div class="form-field">
                 <label for="chkEmail">Email *</label>
-                <input type="email" id="chkEmail" required placeholder="giulia@esempio.it" />
+                <input type="email" id="chkEmail" required placeholder="giulio@esempio.it" />
               </div>
             </div>
 
             <div class="form-field">
               <label for="chkAddress">Indirizzo di consegna *</label>
-              <input type="text" id="chkAddress" required placeholder="Via delle Querce 14" />
+              <input type="text" id="chkAddress" required placeholder="Via dei Rettiliani 14" />
             </div>
 
             <div class="form-row-2">
@@ -586,13 +604,14 @@
 
             <h4>2. Metodo di Pagamento</h4>
             <div id="creditCardSection" class="card-payment-box">
+              <div class="card-test-note hidden" id="cardTestNote">🧪 <strong>Modalità test attiva:</strong> i dati della carta sono facoltativi. Se li lasci vuoti, l'ordine viene registrato comunque come pagato con carta.</div>
               <div class="card-box-header">
-                <span>💳 Carta di Credito / Debito (Richiesta)</span>
+                <span id="cardBoxTitle">💳 Carta di Credito / Debito (Richiesta)</span>
                 <span class="card-brand-badge" id="cardBrandBadge">VISA / MC</span>
               </div>
               <div class="form-field">
                 <label for="chkCardHolder">Intestatario Carta *</label>
-                <input type="text" id="chkCardHolder" required placeholder="GIULIA BIANCHI" />
+                <input type="text" id="chkCardHolder" required placeholder="GIULIO BRIANI" />
               </div>
               <div class="form-field">
                 <label for="chkCardNumber">Numero Carta *</label>
@@ -611,7 +630,7 @@
             </div>
 
             <div id="cardDisabledNotice" class="card-disabled-notice hidden">
-              ✅ <strong>Pagamento con Carta Disattivato (Modalità Test / Codice 100%)</strong>: puoi completare l'ordine senza inserire i dati della carta.
+              ✅ <strong>Totale ordine: 0 €</strong>: non serve inserire i dati della carta, puoi completare l'ordine.
             </div>
 
             <div class="form-error" id="checkoutError"></div>
