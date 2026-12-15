@@ -13,6 +13,8 @@ const BASE_SHIPPING_COST = 4.90;
 
 let cartItems = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
 let activePromoCode = localStorage.getItem(PROMO_STORAGE_KEY) || "";
+// Un carrello vuoto non porta con sé codici sconto salvati (altrimenti spedizione/sconto resterebbero "appesi")
+if (!cartItems.length) activePromoCode = "";
 
 function formatEuro(amount) {
   return "€" + amount.toFixed(2).replace(".", ",");
@@ -68,12 +70,14 @@ function updateCartQuantity(index, delta) {
   if (cartItems[index].quantity <= 0) {
     cartItems.splice(index, 1);
   }
+  if (!cartItems.length) activePromoCode = "";
   saveCartState();
   renderCart();
 }
 
 function removeFromCart(index) {
   cartItems.splice(index, 1);
+  if (!cartItems.length) activePromoCode = "";
   saveCartState();
   renderCart();
 }
@@ -162,7 +166,7 @@ function calculateCartTotals() {
     if (product) {
       subtotal += product.price * item.quantity;
       totalCount += item.quantity;
-      treesPlanted += (product.id === 12 ? 2 : 1) * item.quantity;
+      treesPlanted += item.quantity;
     }
   });
 
@@ -203,6 +207,23 @@ function calculateCartTotals() {
     treesPlanted,
     promoCode: activePromoCode
   };
+}
+
+function paintTotals(totals) {
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set("cartSubtotal", formatEuro(totals.subtotal));
+  set("cartShipping", totals.totalCount === 0 || totals.shipping === 0 ? (totals.totalCount === 0 ? "—" : "Gratuita") : formatEuro(totals.shipping));
+  set("cartTreesReward", `+${totals.treesPlanted} ${totals.treesPlanted === 1 ? "albero piantato" : "alberi piantati"}`);
+  set("cartTotal", formatEuro(totals.total));
+  const discountRow = document.getElementById("cartDiscountRow");
+  if (!discountRow) return;
+  if (totals.discountAmount > 0) {
+    discountRow.classList.remove("hidden");
+    set("cartDiscountLabel", `Sconto (${totals.promoCode} -${Math.round(totals.discountRate * 100)}%)`);
+    set("cartDiscountAmount", `-${formatEuro(totals.discountAmount)}`);
+  } else {
+    discountRow.classList.add("hidden");
+  }
 }
 
 function renderCart() {
@@ -247,6 +268,7 @@ function renderCart() {
       </div>
     `;
     if (footerEl) footerEl.classList.add("hidden");
+    paintTotals(totals);
     return;
   }
 
@@ -292,20 +314,7 @@ function renderCart() {
   }
 
   // Totali
-  document.getElementById("cartSubtotal").textContent = formatEuro(totals.subtotal);
-  document.getElementById("cartShipping").textContent = totals.shipping === 0 ? "Gratuita" : formatEuro(totals.shipping);
-  document.getElementById("cartTreesReward").textContent = `+${totals.treesPlanted} ${totals.treesPlanted === 1 ? "albero piantato" : "alberi piantati"}`;
-  document.getElementById("cartTotal").textContent = formatEuro(totals.total);
-
-  const discountRow = document.getElementById("cartDiscountRow");
-  if (totals.discountAmount > 0) {
-    discountRow.classList.remove("hidden");
-    const pctLabel = Math.round(totals.discountRate * 100);
-    document.getElementById("cartDiscountLabel").textContent = `Sconto (${totals.promoCode} -${pctLabel}%)`;
-    document.getElementById("cartDiscountAmount").textContent = `-${formatEuro(totals.discountAmount)}`;
-  } else {
-    discountRow.classList.add("hidden");
-  }
+  paintTotals(totals);
 }
 
 function openCartDrawer() {
