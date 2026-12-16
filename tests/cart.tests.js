@@ -34,4 +34,15 @@ function runCartTests() {
   chk("nessuna categoria Accessori", PRODUCTS.some(p => p.category === "Accessori"), false);
   chk("ogni articolo ha 2+ immagini e un prezzo", PRODUCTS.every(p => p.images.length >= 2 && p.price > 0), true);
   chk("id prodotto univoci", new Set(PRODUCTS.map(p => p.id)).size, PRODUCTS.length);
-  
+   // --- carrello svuotato: nessun codice/spedizione "appeso" ---
+  localStorage.removeItem(AUTH_SESSION_KEY);
+  setCart([[1, 1]], V[0]); removeFromCart(0);
+  chk("carrello svuotato: il codice sconto viene azzerato", activePromoCode, "");
+  t = setCart([[4, 1]]);   eq("dopo lo svuotamento, capo da 34 €: spedizione 4,90", t.shipping, 4.9);
+  setCart([[1, 1]], "BENVENUTO10"); updateCartQuantity(0, -1);
+  chk("carrello svuotato con −: codice azzerato", activePromoCode, "");
+  setCart([[1, 1]]); removeFromCart(0); t = setCart([[4, 1]]); eq("da 89 € a vuoto a 34 €: spedizione 4,90", t.shipping, 4.9); eq("totale 38,90", t.total, 38.9);
+  keep.forEach(([k, v]) => v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v));
+  cartItems = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]"); activePromoCode = localStorage.getItem(PROMO_STORAGE_KEY) || "";
+  return res;
+}
