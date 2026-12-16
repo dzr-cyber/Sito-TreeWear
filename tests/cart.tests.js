@@ -21,3 +21,17 @@ function runCartTests() {
   t = setCart([[4, 2]]);                       eq("1 albero piantato per capo", t.treesPlanted, 2);
   localStorage.setItem(AUTH_USERS_KEY, JSON.stringify([{ username: "tester", password: "x", orders: [{ id: 1 }] }])); localStorage.setItem(AUTH_SESSION_KEY, "tester");
   t = setCart([[1, 1]], "BENVENUTO10");        eq("BENVENUTO10 rifiutato se ha già ordini: sconto 0", t.discountRate, 0); eq("BENVENUTO10 rifiutato: totale 89", t.total, 89);
+  // --- taglia salvata e catalogo ---
+  const P = id => PRODUCTS.find(p => p.id === id);
+  localStorage.removeItem(AUTH_SESSION_KEY); localStorage.setItem(GUEST_SIZE_KEY, "M");
+  chk("taglia salvata M preselezionata se disponibile", preferredSize(P(1)), "M");
+  localStorage.setItem(AUTH_USERS_KEY, JSON.stringify([{ username: "t2", password: "x", orders: [], size: "L" }])); localStorage.setItem(AUTH_SESSION_KEY, "t2");
+  chk("utente registrato: usa la sua taglia (L)", preferredSize(P(1)), "L");
+  chk("consigliata per 178 cm / 72 kg: M", recommendSize(178, 72), "M");
+  chk("consigliata per 192 cm / 95 kg: XL", recommendSize(192, 95), "XL");
+  chk("catalogo: 54 capi, tutti con una foto modello", PRODUCTS.length, 54);
+  chk("ogni capo ha la foto del modello come prima immagine", PRODUCTS.every(p => /prodotti\/p\d+-1\.jpg$/.test(p.images[0])), true);
+  chk("nessuna categoria Accessori", PRODUCTS.some(p => p.category === "Accessori"), false);
+  chk("ogni articolo ha 2+ immagini e un prezzo", PRODUCTS.every(p => p.images.length >= 2 && p.price > 0), true);
+  chk("id prodotto univoci", new Set(PRODUCTS.map(p => p.id)).size, PRODUCTS.length);
+  
