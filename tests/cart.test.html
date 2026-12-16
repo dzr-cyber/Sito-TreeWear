@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>Test carrello TreeWear</title>
+<style>body{font:15px system-ui;max-width:640px;margin:30px auto}.ok{color:#2d6a4f}.ko{color:#c0392b;font-weight:700}</style></head><body>
+<script src="../js/products-data.js"></script><script src="../js/auth.js"></script><script src="../js/cart.js"></script><script src="cart.tests.js"></script>
+<script>const r = runCartTests();
+out.innerHTML = r.map(x => `<li class="${x.ok ? "ok" : "ko"}">${x.ok ? "✔" : "✘"} ${x.name}${x.ok ? "" : ` (ottenuto ${x.got}, atteso ${x.want})`}</li>`).join("");
+sum.innerHTML = `<b>${r.filter(x => x.ok).length}/${r.length} test superati</b>`;</script></body></html>
