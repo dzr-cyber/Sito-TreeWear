@@ -5,3 +5,5 @@ global.document = { getElementById: () => null, querySelector: () => null, query
 global.window = global;
 ["js/products-data.js", "js/auth.js", "js/cart.js", "tests/cart.tests.js"].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, "..", f), "utf8"), { filename: f }));
 const r = vm.runInThisContext("runCartTests()");
+r.forEach(x => console.log((x.ok ? "✔ " : "✘ ") + x.name + (x.ok ? "" : ` (ottenuto ${x.got}, atteso ${x.want})`)));
+console.log(`\n${r.filter(x => x.ok).length}/${r.length} test superati`); process.exit(r.every(x => x.ok) ? 0 : 1);
